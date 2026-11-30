@@ -26,11 +26,30 @@ def prompt(tok, early, target):
     return torch.tensor(left + filler[:92-len(left)-len(right)] + right)
 
 
+def middle_prompt(tok, page, target):
+    def encode(text):
+        return tok.encode(text, add_special_tokens=False)
+    header = encode("<|im_start|>user\n")
+    filler = encode(" The notebook contains ordinary notes about a quiet afternoon.") * 20
+    fact = encode(" The secret color is " + target + ".")
+    question = encode(" What is the secret color? Answer with only the color.<|im_end|>\n<|im_start|>assistant\n")
+    start = 16 * page
+    assert len(fact) <= 16
+    ids = header + filler[:start-len(header)] + fact
+    ids += filler[:92-len(ids)-len(question)] + question
+    assert target in tok.decode(ids[start:start+16])
+    return torch.tensor(ids)
+
+
 @torch.inference_mode()
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--crossed", action="store_true", help="Run the four-case protected-page quality experiment")
-    crossed = parser.parse_args().crossed
+    parser.add_argument("--middle", action="store_true", help="Compare protected policies on middle-page facts")
+    args = parser.parse_args()
+    crossed, middle = args.crossed, args.middle
+    if crossed and middle:
+        parser.error("Choose one experiment")
     torch.set_num_threads(4)
     cfg = Qwen3Config.from_pretrained("model")
     tok = AutoTokenizer.from_pretrained("model")
@@ -46,11 +65,20 @@ def main():
     cases = [(True, "blue"), (False, "green")]
     if crossed:
         cases += [(True, "green"), (False, "blue")]
-    for early, target in cases:
-        ids = prompt(tok, early, target)
+    if middle:
+        cases = [(page, color) for page in (2, 3) for color in ("blue", "green", "red")]
+    for position, target in cases:
+        if middle:
+            ids = middle_prompt(tok, position, target)
+            label = f"page-{position}"
+        else:
+            ids = prompt(tok, position, target)
+            label = "early" if position else "recent"
         assert len(ids) == 92
-        row = dict(position="early" if early else "recent", target=target, prompt_ids=ids.tolist(),
+        row = dict(position=label, target=target, prompt_ids=ids.tolist(),
                    diagnostics={}, trials=[])
+        if middle:
+            row["fact_page"] = position
         report["cases"].append(row)
         refcache = KVCache(cfg.num_hidden_layers, cfg.num_key_value_heads, 96, cfg.head_dim, torch.float32)
         ref = forward(ids, weights, cfg, refcache, linear)
@@ -63,6 +91,7 @@ def main():
             token = logits.argmax().reshape(1)
             first = perf_counter()
             first_logits = logits
+            resident = sorted(cache.page_ids[cache.page_ids >= 0].tolist()) if middle else None
             tokens = [int(token)]
             for _ in range(3):
                 token = forward(token, weights, cfg, cache, linear).argmax().reshape(1)
@@ -79,19 +108,21 @@ def main():
                     assert [e["evicted"] for e in events] == [1, 2, 3]
             decoded = tok.decode(tokens, skip_special_tokens=True)
             words = re.findall(r"[a-z]+", decoded.lower())
-            return dict(ids=tokens, text=decoded, correct=bool(words and words[0]==target),
+            return dict(**({"resident_at_answer": resident} if middle else {}), ids=tokens, text=decoded, correct=bool(words and words[0]==target),
                         max_prompt_logit_error=float((first_logits-ref).abs().max()), evictions=events,
                         resident_bytes=cache.data.nbytes, table_score_bytes=cache.page_ids.nbytes+cache.scores.nbytes,
                         peak_layer_gather_bytes=cache.gather_peak)
         policies = ["full", "recent", "past"]
         if crossed:
             policies.append("pinned_recent")
+        if middle:
+            policies = ["full", "pinned_recent", "pinned_past"]
         for policy in policies:
             row["diagnostics"][policy] = run(policy, True)
-        for repeat in range(0 if crossed else 3):
+        for repeat in range(0 if crossed or middle else 3):
             for policy in policies[repeat:]+policies[:repeat]:
                 row["trials"].append(run(policy, False))
-        Path("crossed.json" if crossed else "pressure.json").write_text(json.dumps(report))
+        Path("middle.json" if middle else "crossed.json" if crossed else "pressure.json").write_text(json.dumps(report))
         print("Completed", row["position"], flush=True)
 
 

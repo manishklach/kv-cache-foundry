@@ -69,7 +69,7 @@ def forward(ids, weights, cfg, cache=None, linear=F.linear):
     angles = torch.outer(positions, frequencies).repeat(1, 2)
     key_positions = cache.prepare(start, end) if hasattr(cache, "prepare") else torch.arange(end)
     mask = key_positions[None, :] > positions[:, None]
-    observe = cache.observe if getattr(cache, "policy", None) == "past" else None
+    observe = cache.observe if getattr(cache, "uses_history", False) else None
 
     def rotate(t):
         a, b = t.chunk(2, dim=-1)

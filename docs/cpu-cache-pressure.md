@@ -33,3 +33,5 @@ Run `OMP_NUM_THREADS=4 python pressure.py --crossed` after the same model/tokeni
 ## Middle-page comparison
 
 Freeze six 92-token prompts crossing blue, green and red with logical fact pages 2 and 3. Keep the complete fact within its designated page and the question at the end. Compare full cache with protected recency and protected past attention. Both constrained arms retain page zero, have three slots, admit the current page, and use the previous pilot's scoring schedule. Save all six full-cache answers even if the control fails. For each prompt and policy record the fact page, resident pages at first answer, independently generated text, first-word accuracy and logit drift. This diagnostic has no latency endpoint.
+
+After preparing the M3 model and tokenizer, run python pressure.py --middle from the M3 directory and summarize middle.json with summarize_pressure.py. The full table is in [the experiment record](EXPERIMENT.md#middle-page-recall-after-v040).

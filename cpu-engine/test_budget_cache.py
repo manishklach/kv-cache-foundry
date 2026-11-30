@@ -8,6 +8,20 @@ from budget_cache import BudgetCache
 
 
 class BudgetCacheTest(unittest.TestCase):
+    def test_protected_history_can_keep_an_older_unpinned_page(self):
+        cfg = SimpleNamespace(num_hidden_layers=1, num_key_value_heads=1, head_dim=2)
+        for policy, victim in (("pinned_recent", 1), ("pinned_past", 2)):
+            cache = BudgetCache(cfg, 64, 3, policy, [])
+            for start in (0, 16, 32):
+                keys = cache.prepare(start, start + 16)
+                if cache.uses_history:
+                    probabilities = torch.zeros(1, 1, len(keys))
+                    probabilities[0, 0, min(16, len(keys)-1)] = 1
+                    cache.observe(probabilities)
+            cache.prepare(48, 64)
+            self.assertEqual(cache.events, [dict(step=48, evicted=victim, admitted=3)])
+            self.assertIn(0, cache.page_ids.tolist())
+
     def test_reused_slots_preserve_logical_order(self):
         cfg = SimpleNamespace(num_hidden_layers=1, num_key_value_heads=1, head_dim=2)
         for policy, victim in (("recent", 0), ("past", 1), ("pinned_recent", 1)):

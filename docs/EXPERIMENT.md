@@ -59,3 +59,29 @@ On the Sydney i4i.xlarge, opening-page protection with recency answered all four
 At the answer step, protected recency held logical pages 0, 4 and 5. The early color was on page 0, the recent color on page 4, and the answer-format instruction on page 5. Plain recency held pages 3, 4 and 5. Swapping page 3 for page 0 restored both recent answers even though both policies retained the recent fact. This establishes an opening-page effect on this template. The role marker, filler, and previously computed representations still vary together. Past attention held pages 0, 1 and 5. It tracked both early colors but answered blue on both recent cases after evicting page 4.
 
 The original launch finished the four cases but failed to upload its output (HTTP 400). The reported numbers use one complete frozen repeat, 16 diagnostic runs. No speed comparison was collected. The next discriminating test places facts on middle pages with varied values, with the opening page protected in both recency and past-attention arms. [Raw records](../cpu-engine/results/sydney-i4i-xlarge/m4-crossed.json)
+## Middle-page recall after v0.4.0
+
+Full cache answered 6/6. At the same 13.5 MiB page budget, protected recency answered 1/6 and protected past attention answered 2/6. Both evicted the fact on all six prompts. Past attention always answered blue, including its two correct cases. Neither policy demonstrated reliable middle-page recall. The observed one-answer difference provides no evidence that attention scoring located the fact.
+
+The Sydney i4i.xlarge used the pinned 4B Q4_0 fixture, AVX2 kernel and four CPU threads. Each fact appeared entirely on page 2 or 3. The generated table below records resident logical pages immediately before the first answer token. Accuracy uses the first alphabetic word of four generated tokens. [Raw diagnostics](../cpu-engine/results/sydney-i4i-xlarge/m4-middle.json)
+
+| Fact page | Target | Policy | Resident pages | Fact retained | Answer | Correct |
+| ---: | --- | --- | --- | --- | --- | --- |
+| 2 | blue | full | 0, 1, 2, 3, 4, 5 | True | blue | True |
+| 2 | blue | pinned_recent | 0, 4, 5 | False | blue | True |
+| 2 | blue | pinned_past | 0, 1, 5 | False | blue | True |
+| 2 | green | full | 0, 1, 2, 3, 4, 5 | True | green | True |
+| 2 | green | pinned_recent | 0, 4, 5 | False | blue | False |
+| 2 | green | pinned_past | 0, 1, 5 | False | blue | False |
+| 2 | red | full | 0, 1, 2, 3, 4, 5 | True | red | True |
+| 2 | red | pinned_recent | 0, 4, 5 | False | blue | False |
+| 2 | red | pinned_past | 0, 1, 5 | False | blue | False |
+| 3 | blue | full | 0, 1, 2, 3, 4, 5 | True | blue | True |
+| 3 | blue | pinned_recent | 0, 4, 5 | False | The secret color is | False |
+| 3 | blue | pinned_past | 0, 1, 5 | False | blue | True |
+| 3 | green | full | 0, 1, 2, 3, 4, 5 | True | green | True |
+| 3 | green | pinned_recent | 0, 4, 5 | False | The secret color is | False |
+| 3 | green | pinned_past | 0, 1, 5 | False | blue | False |
+| 3 | red | full | 0, 1, 2, 3, 4, 5 | True | red | True |
+| 3 | red | pinned_recent | 0, 4, 5 | False | The secret color is | False |
+| 3 | red | pinned_past | 0, 1, 5 | False | blue | False |

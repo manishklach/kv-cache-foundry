@@ -6,12 +6,13 @@ class BudgetCache:
     page_size = 16
 
     def __init__(self, cfg, capacity, slots, policy, events=None):
-        if policy not in ("full", "recent", "past", "pinned_recent") or slots < 1:
+        if policy not in ("full", "recent", "past", "pinned_recent", "pinned_past") or slots < 1:
             raise ValueError("Invalid cache configuration")
-        if policy == "pinned_recent" and slots < 2:
+        if policy.startswith("pinned_") and slots < 2:
             raise ValueError("Pinning the opening page requires two slots")
         self.capacity = capacity
         self.policy = policy
+        self.uses_history = policy in ("past", "pinned_past")
         self.events = events
         self.length = 0
         self.data = torch.empty(cfg.num_hidden_layers, 2, slots, cfg.num_key_value_heads,
@@ -32,9 +33,9 @@ class BudgetCache:
                 if self.policy == "full":
                     raise ValueError("Full cache exhausted")
                 eligible = [i for i in range(len(self.page_ids))
-                            if self.policy != "pinned_recent" or int(self.page_ids[i]) != 0]
+                            if not self.policy.startswith("pinned_") or int(self.page_ids[i]) != 0]
                 self.slot = min(eligible, key=lambda i: (
-                    float(self.scores[i]) if self.policy == "past" else 0, int(self.page_ids[i])))
+                    float(self.scores[i]) if self.uses_history else 0, int(self.page_ids[i])))
                 if self.events is not None:
                     self.events.append(dict(step=start, evicted=int(self.page_ids[self.slot]), admitted=page))
             self.page_ids[self.slot] = page
@@ -42,7 +43,7 @@ class BudgetCache:
         self.order = sorted((i for i in range(len(self.page_ids)) if self.page_ids[i] >= 0),
                             key=lambda i: int(self.page_ids[i]))
         self.widths = [min(self.page_size, end - int(self.page_ids[i])*self.page_size) for i in self.order]
-        if self.policy == "past":
+        if self.uses_history:
             self.scores *= 0.9
         return torch.cat([torch.arange(int(self.page_ids[i])*self.page_size,
                                        int(self.page_ids[i])*self.page_size + width)
