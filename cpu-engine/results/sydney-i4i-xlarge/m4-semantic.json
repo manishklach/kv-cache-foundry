@@ -1,0 +1,2377 @@
+{
+  "gguf_sha256": "07a1d4350ded5161233cde7ddd08b0868692e5a3626e4bf9c5529ce6780d297e",
+  "cases": [
+    {
+      "fact_page": 2,
+      "target": "amber",
+      "wording": "shared",
+      "prompt_ids": [
+        151644,
+        872,
+        198,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        576,
+        29309,
+        2383,
+        11469,
+        67605,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        15846,
+        25,
+        15920,
+        27501,
+        7952,
+        389,
+        279,
+        29309,
+        2383,
+        30,
+        20678,
+        1101,
+        279,
+        4226,
+        304,
+        825,
+        3409,
+        1172,
+        13,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "arms": {
+        "semantic": {
+          "resident": [
+            0,
+            2,
+            5
+          ],
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 1,
+              "admitted": 3,
+              "eligible_scores": {
+                "1": 0,
+                "2": 4
+              }
+            },
+            {
+              "step": 64,
+              "evicted": 3,
+              "admitted": 4,
+              "eligible_scores": {
+                "3": 0,
+                "2": 4
+              }
+            },
+            {
+              "step": 80,
+              "evicted": 4,
+              "admitted": 5,
+              "eligible_scores": {
+                "4": 12,
+                "2": 4
+              }
+            }
+          ],
+          "ids": [
+            6091,
+            652,
+            151645,
+            198
+          ],
+          "answer": "Amber\n",
+          "correct": true,
+          "last_decision": {
+            "step": 80,
+            "query_ids": [
+              15920,
+              27501,
+              7952,
+              389,
+              279,
+              29309,
+              2383,
+              30,
+              20678,
+              1101
+            ],
+            "query_text": " Which shade appears on the parcel label? Give just",
+            "matches": {
+              "4": [],
+              "2": [
+                "label",
+                "parcel"
+              ]
+            },
+            "semantic_scores": {
+              "4": {
+                "score": 0.048094128258526325,
+                "evidence_words": [
+                  "afternoon",
+                  "quiet"
+                ],
+                "best_matches": [
+                  {
+                    "query": "appears",
+                    "evidence": "afternoon",
+                    "cosine": 0.04428180307149887
+                  },
+                  {
+                    "query": "label",
+                    "evidence": "quiet",
+                    "cosine": 0.018785879015922546
+                  },
+                  {
+                    "query": "parcel",
+                    "evidence": "afternoon",
+                    "cosine": 0.04468032345175743
+                  },
+                  {
+                    "query": "shade",
+                    "evidence": "afternoon",
+                    "cosine": 0.08462850749492645
+                  }
+                ]
+              },
+              "2": {
+                "score": 0.5636101998388767,
+                "evidence_words": [
+                  "about",
+                  "afternoon",
+                  "amber",
+                  "contains",
+                  "label",
+                  "lists",
+                  "notebook",
+                  "notes",
+                  "ordinary",
+                  "parcel",
+                  "quiet"
+                ],
+                "best_matches": [
+                  {
+                    "query": "appears",
+                    "evidence": "contains",
+                    "cosine": 0.16981026530265808
+                  },
+                  {
+                    "query": "label",
+                    "evidence": "label",
+                    "cosine": 1.0000011920928955
+                  },
+                  {
+                    "query": "parcel",
+                    "evidence": "parcel",
+                    "cosine": 1.0000008344650269
+                  },
+                  {
+                    "query": "shade",
+                    "evidence": "afternoon",
+                    "cosine": 0.08462850749492645
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "question": {
+          "resident": [
+            0,
+            2,
+            5
+          ],
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 1,
+              "admitted": 3,
+              "eligible_scores": {
+                "1": 0,
+                "2": 4
+              }
+            },
+            {
+              "step": 64,
+              "evicted": 3,
+              "admitted": 4,
+              "eligible_scores": {
+                "3": 0,
+                "2": 4
+              }
+            },
+            {
+              "step": 80,
+              "evicted": 4,
+              "admitted": 5,
+              "eligible_scores": {
+                "4": 12,
+                "2": 4
+              }
+            }
+          ],
+          "ids": [
+            6091,
+            652,
+            151645,
+            198
+          ],
+          "answer": "Amber\n",
+          "correct": true,
+          "last_decision": {
+            "step": 80,
+            "query_ids": [
+              15920,
+              27501,
+              7952,
+              389,
+              279,
+              29309,
+              2383,
+              30,
+              20678,
+              1101
+            ],
+            "query_text": " Which shade appears on the parcel label? Give just",
+            "matches": {
+              "4": [],
+              "2": [
+                "label",
+                "parcel"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "fact_page": 2,
+      "target": "amber",
+      "wording": "paraphrase",
+      "prompt_ids": [
+        151644,
+        872,
+        198,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        576,
+        29309,
+        2383,
+        11469,
+        67605,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        15846,
+        25,
+        3555,
+        39040,
+        572,
+        12607,
+        311,
+        279,
+        43754,
+        30,
+        20678,
+        1101,
+        279,
+        4226,
+        304,
+        825,
+        3409,
+        1172,
+        13,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "arms": {
+        "semantic": {
+          "resident": [
+            0,
+            2,
+            5
+          ],
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 1,
+              "admitted": 3,
+              "eligible_scores": {
+                "1": 0,
+                "2": 4
+              }
+            },
+            {
+              "step": 64,
+              "evicted": 3,
+              "admitted": 4,
+              "eligible_scores": {
+                "3": 0,
+                "2": 4
+              }
+            },
+            {
+              "step": 80,
+              "evicted": 4,
+              "admitted": 5,
+              "eligible_scores": {
+                "4": 12,
+                "2": 4
+              }
+            }
+          ],
+          "ids": [
+            6091,
+            652,
+            151645,
+            198
+          ],
+          "answer": "Amber\n",
+          "correct": true,
+          "last_decision": {
+            "step": 80,
+            "query_ids": [
+              3555,
+              39040,
+              572,
+              12607,
+              311,
+              279,
+              43754,
+              30,
+              20678,
+              1101
+            ],
+            "query_text": " What hue was assigned to the shipment? Give just",
+            "matches": {
+              "4": [],
+              "2": []
+            },
+            "semantic_scores": {
+              "4": {
+                "score": 0.05881732453902563,
+                "evidence_words": [
+                  "afternoon",
+                  "quiet"
+                ],
+                "best_matches": [
+                  {
+                    "query": "assigned",
+                    "evidence": "afternoon",
+                    "cosine": 0.046333156526088715
+                  },
+                  {
+                    "query": "hue",
+                    "evidence": "afternoon",
+                    "cosine": 0.03845715522766113
+                  },
+                  {
+                    "query": "shipment",
+                    "evidence": "afternoon",
+                    "cosine": 0.09166166186332703
+                  }
+                ]
+              },
+              "2": {
+                "score": 0.09128962953885396,
+                "evidence_words": [
+                  "about",
+                  "afternoon",
+                  "amber",
+                  "contains",
+                  "label",
+                  "lists",
+                  "notebook",
+                  "notes",
+                  "ordinary",
+                  "parcel",
+                  "quiet"
+                ],
+                "best_matches": [
+                  {
+                    "query": "assigned",
+                    "evidence": "afternoon",
+                    "cosine": 0.046333156526088715
+                  },
+                  {
+                    "query": "hue",
+                    "evidence": "amber",
+                    "cosine": 0.06818331032991409
+                  },
+                  {
+                    "query": "shipment",
+                    "evidence": "parcel",
+                    "cosine": 0.15935242176055908
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "question": {
+          "resident": [
+            0,
+            4,
+            5
+          ],
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 1,
+              "admitted": 3,
+              "eligible_scores": {
+                "1": 0,
+                "2": 4
+              }
+            },
+            {
+              "step": 64,
+              "evicted": 3,
+              "admitted": 4,
+              "eligible_scores": {
+                "3": 0,
+                "2": 4
+              }
+            },
+            {
+              "step": 80,
+              "evicted": 2,
+              "admitted": 5,
+              "eligible_scores": {
+                "4": 12,
+                "2": 4
+              }
+            }
+          ],
+          "ids": [
+            785,
+            39040,
+            12607,
+            311
+          ],
+          "answer": "The hue assigned to",
+          "correct": false,
+          "last_decision": {
+            "step": 80,
+            "query_ids": [
+              3555,
+              39040,
+              572,
+              12607,
+              311,
+              279,
+              43754,
+              30,
+              20678,
+              1101
+            ],
+            "query_text": " What hue was assigned to the shipment? Give just",
+            "matches": {
+              "4": [],
+              "2": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "fact_page": 2,
+      "target": "violet",
+      "wording": "shared",
+      "prompt_ids": [
+        151644,
+        872,
+        198,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        576,
+        29309,
+        2383,
+        11469,
+        79736,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        15846,
+        25,
+        15920,
+        27501,
+        7952,
+        389,
+        279,
+        29309,
+        2383,
+        30,
+        20678,
+        1101,
+        279,
+        4226,
+        304,
+        825,
+        3409,
+        1172,
+        13,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "arms": {
+        "semantic": {
+          "resident": [
+            0,
+            2,
+            5
+          ],
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 1,
+              "admitted": 3,
+              "eligible_scores": {
+                "1": 0,
+                "2": 4
+              }
+            },
+            {
+              "step": 64,
+              "evicted": 3,
+              "admitted": 4,
+              "eligible_scores": {
+                "3": 0,
+                "2": 4
+              }
+            },
+            {
+              "step": 80,
+              "evicted": 4,
+              "admitted": 5,
+              "eligible_scores": {
+                "4": 12,
+                "2": 4
+              }
+            }
+          ],
+          "ids": [
+            85,
+            30912,
+            151645,
+            198
+          ],
+          "answer": "violet\n",
+          "correct": true,
+          "last_decision": {
+            "step": 80,
+            "query_ids": [
+              15920,
+              27501,
+              7952,
+              389,
+              279,
+              29309,
+              2383,
+              30,
+              20678,
+              1101
+            ],
+            "query_text": " Which shade appears on the parcel label? Give just",
+            "matches": {
+              "4": [],
+              "2": [
+                "label",
+                "parcel"
+              ]
+            },
+            "semantic_scores": {
+              "4": {
+                "score": 0.048094128258526325,
+                "evidence_words": [
+                  "afternoon",
+                  "quiet"
+                ],
+                "best_matches": [
+                  {
+                    "query": "appears",
+                    "evidence": "afternoon",
+                    "cosine": 0.04428180307149887
+                  },
+                  {
+                    "query": "label",
+                    "evidence": "quiet",
+                    "cosine": 0.018785879015922546
+                  },
+                  {
+                    "query": "parcel",
+                    "evidence": "afternoon",
+                    "cosine": 0.04468032345175743
+                  },
+                  {
+                    "query": "shade",
+                    "evidence": "afternoon",
+                    "cosine": 0.08462850749492645
+                  }
+                ]
+              },
+              "2": {
+                "score": 0.57326590269804,
+                "evidence_words": [
+                  "about",
+                  "afternoon",
+                  "contains",
+                  "label",
+                  "lists",
+                  "notebook",
+                  "notes",
+                  "ordinary",
+                  "parcel",
+                  "quiet",
+                  "violet"
+                ],
+                "best_matches": [
+                  {
+                    "query": "appears",
+                    "evidence": "contains",
+                    "cosine": 0.16981026530265808
+                  },
+                  {
+                    "query": "label",
+                    "evidence": "label",
+                    "cosine": 1.0000011920928955
+                  },
+                  {
+                    "query": "parcel",
+                    "evidence": "parcel",
+                    "cosine": 1.0000008344650269
+                  },
+                  {
+                    "query": "shade",
+                    "evidence": "violet",
+                    "cosine": 0.12325131893157959
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "question": {
+          "resident": [
+            0,
+            2,
+            5
+          ],
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 1,
+              "admitted": 3,
+              "eligible_scores": {
+                "1": 0,
+                "2": 4
+              }
+            },
+            {
+              "step": 64,
+              "evicted": 3,
+              "admitted": 4,
+              "eligible_scores": {
+                "3": 0,
+                "2": 4
+              }
+            },
+            {
+              "step": 80,
+              "evicted": 4,
+              "admitted": 5,
+              "eligible_scores": {
+                "4": 12,
+                "2": 4
+              }
+            }
+          ],
+          "ids": [
+            85,
+            30912,
+            151645,
+            198
+          ],
+          "answer": "violet\n",
+          "correct": true,
+          "last_decision": {
+            "step": 80,
+            "query_ids": [
+              15920,
+              27501,
+              7952,
+              389,
+              279,
+              29309,
+              2383,
+              30,
+              20678,
+              1101
+            ],
+            "query_text": " Which shade appears on the parcel label? Give just",
+            "matches": {
+              "4": [],
+              "2": [
+                "label",
+                "parcel"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "fact_page": 2,
+      "target": "violet",
+      "wording": "paraphrase",
+      "prompt_ids": [
+        151644,
+        872,
+        198,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        576,
+        29309,
+        2383,
+        11469,
+        79736,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        15846,
+        25,
+        3555,
+        39040,
+        572,
+        12607,
+        311,
+        279,
+        43754,
+        30,
+        20678,
+        1101,
+        279,
+        4226,
+        304,
+        825,
+        3409,
+        1172,
+        13,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "arms": {
+        "semantic": {
+          "resident": [
+            0,
+            2,
+            5
+          ],
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 1,
+              "admitted": 3,
+              "eligible_scores": {
+                "1": 0,
+                "2": 4
+              }
+            },
+            {
+              "step": 64,
+              "evicted": 3,
+              "admitted": 4,
+              "eligible_scores": {
+                "3": 0,
+                "2": 4
+              }
+            },
+            {
+              "step": 80,
+              "evicted": 4,
+              "admitted": 5,
+              "eligible_scores": {
+                "4": 12,
+                "2": 4
+              }
+            }
+          ],
+          "ids": [
+            85,
+            30912,
+            151645,
+            198
+          ],
+          "answer": "violet\n",
+          "correct": true,
+          "last_decision": {
+            "step": 80,
+            "query_ids": [
+              3555,
+              39040,
+              572,
+              12607,
+              311,
+              279,
+              43754,
+              30,
+              20678,
+              1101
+            ],
+            "query_text": " What hue was assigned to the shipment? Give just",
+            "matches": {
+              "4": [],
+              "2": []
+            },
+            "semantic_scores": {
+              "4": {
+                "score": 0.05881732453902563,
+                "evidence_words": [
+                  "afternoon",
+                  "quiet"
+                ],
+                "best_matches": [
+                  {
+                    "query": "assigned",
+                    "evidence": "afternoon",
+                    "cosine": 0.046333156526088715
+                  },
+                  {
+                    "query": "hue",
+                    "evidence": "afternoon",
+                    "cosine": 0.03845715522766113
+                  },
+                  {
+                    "query": "shipment",
+                    "evidence": "afternoon",
+                    "cosine": 0.09166166186332703
+                  }
+                ]
+              },
+              "2": {
+                "score": 0.11385723700126012,
+                "evidence_words": [
+                  "about",
+                  "afternoon",
+                  "contains",
+                  "label",
+                  "lists",
+                  "notebook",
+                  "notes",
+                  "ordinary",
+                  "parcel",
+                  "quiet",
+                  "violet"
+                ],
+                "best_matches": [
+                  {
+                    "query": "assigned",
+                    "evidence": "afternoon",
+                    "cosine": 0.046333156526088715
+                  },
+                  {
+                    "query": "hue",
+                    "evidence": "violet",
+                    "cosine": 0.13588613271713257
+                  },
+                  {
+                    "query": "shipment",
+                    "evidence": "parcel",
+                    "cosine": 0.15935242176055908
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "question": {
+          "resident": [
+            0,
+            4,
+            5
+          ],
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 1,
+              "admitted": 3,
+              "eligible_scores": {
+                "1": 0,
+                "2": 4
+              }
+            },
+            {
+              "step": 64,
+              "evicted": 3,
+              "admitted": 4,
+              "eligible_scores": {
+                "3": 0,
+                "2": 4
+              }
+            },
+            {
+              "step": 80,
+              "evicted": 2,
+              "admitted": 5,
+              "eligible_scores": {
+                "4": 12,
+                "2": 4
+              }
+            }
+          ],
+          "ids": [
+            785,
+            39040,
+            12607,
+            311
+          ],
+          "answer": "The hue assigned to",
+          "correct": false,
+          "last_decision": {
+            "step": 80,
+            "query_ids": [
+              3555,
+              39040,
+              572,
+              12607,
+              311,
+              279,
+              43754,
+              30,
+              20678,
+              1101
+            ],
+            "query_text": " What hue was assigned to the shipment? Give just",
+            "matches": {
+              "4": [],
+              "2": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "fact_page": 3,
+      "target": "amber",
+      "wording": "shared",
+      "prompt_ids": [
+        151644,
+        872,
+        198,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        576,
+        29309,
+        2383,
+        11469,
+        67605,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        15846,
+        25,
+        15920,
+        27501,
+        7952,
+        389,
+        279,
+        29309,
+        2383,
+        30,
+        20678,
+        1101,
+        279,
+        4226,
+        304,
+        825,
+        3409,
+        1172,
+        13,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "arms": {
+        "semantic": {
+          "resident": [
+            0,
+            3,
+            5
+          ],
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 1,
+              "admitted": 3,
+              "eligible_scores": {
+                "1": 0,
+                "2": 0
+              }
+            },
+            {
+              "step": 64,
+              "evicted": 2,
+              "admitted": 4,
+              "eligible_scores": {
+                "3": 4,
+                "2": 0
+              }
+            },
+            {
+              "step": 80,
+              "evicted": 4,
+              "admitted": 5,
+              "eligible_scores": {
+                "3": 4,
+                "4": 12
+              }
+            }
+          ],
+          "ids": [
+            6091,
+            652,
+            151645,
+            198
+          ],
+          "answer": "Amber\n",
+          "correct": true,
+          "last_decision": {
+            "step": 80,
+            "query_ids": [
+              15920,
+              27501,
+              7952,
+              389,
+              279,
+              29309,
+              2383,
+              30,
+              20678,
+              1101
+            ],
+            "query_text": " Which shade appears on the parcel label? Give just",
+            "matches": {
+              "3": [
+                "label",
+                "parcel"
+              ],
+              "4": []
+            },
+            "semantic_scores": {
+              "3": {
+                "score": 0.5636101998388767,
+                "evidence_words": [
+                  "about",
+                  "afternoon",
+                  "amber",
+                  "contains",
+                  "label",
+                  "lists",
+                  "notebook",
+                  "notes",
+                  "ordinary",
+                  "parcel",
+                  "quiet"
+                ],
+                "best_matches": [
+                  {
+                    "query": "appears",
+                    "evidence": "contains",
+                    "cosine": 0.16981026530265808
+                  },
+                  {
+                    "query": "label",
+                    "evidence": "label",
+                    "cosine": 1.0000011920928955
+                  },
+                  {
+                    "query": "parcel",
+                    "evidence": "parcel",
+                    "cosine": 1.0000008344650269
+                  },
+                  {
+                    "query": "shade",
+                    "evidence": "afternoon",
+                    "cosine": 0.08462850749492645
+                  }
+                ]
+              },
+              "4": {
+                "score": 0.08100837655365467,
+                "evidence_words": [
+                  "contains",
+                  "notebook",
+                  "ordinary"
+                ],
+                "best_matches": [
+                  {
+                    "query": "appears",
+                    "evidence": "contains",
+                    "cosine": 0.16981026530265808
+                  },
+                  {
+                    "query": "label",
+                    "evidence": "notebook",
+                    "cosine": 0.056710004806518555
+                  },
+                  {
+                    "query": "parcel",
+                    "evidence": "notebook",
+                    "cosine": 0.03981096297502518
+                  },
+                  {
+                    "query": "shade",
+                    "evidence": "notebook",
+                    "cosine": 0.05770227313041687
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "question": {
+          "resident": [
+            0,
+            3,
+            5
+          ],
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 1,
+              "admitted": 3,
+              "eligible_scores": {
+                "1": 0,
+                "2": 0
+              }
+            },
+            {
+              "step": 64,
+              "evicted": 2,
+              "admitted": 4,
+              "eligible_scores": {
+                "3": 4,
+                "2": 0
+              }
+            },
+            {
+              "step": 80,
+              "evicted": 4,
+              "admitted": 5,
+              "eligible_scores": {
+                "3": 4,
+                "4": 12
+              }
+            }
+          ],
+          "ids": [
+            6091,
+            652,
+            151645,
+            198
+          ],
+          "answer": "Amber\n",
+          "correct": true,
+          "last_decision": {
+            "step": 80,
+            "query_ids": [
+              15920,
+              27501,
+              7952,
+              389,
+              279,
+              29309,
+              2383,
+              30,
+              20678,
+              1101
+            ],
+            "query_text": " Which shade appears on the parcel label? Give just",
+            "matches": {
+              "3": [
+                "label",
+                "parcel"
+              ],
+              "4": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "fact_page": 3,
+      "target": "amber",
+      "wording": "paraphrase",
+      "prompt_ids": [
+        151644,
+        872,
+        198,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        576,
+        29309,
+        2383,
+        11469,
+        67605,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        15846,
+        25,
+        3555,
+        39040,
+        572,
+        12607,
+        311,
+        279,
+        43754,
+        30,
+        20678,
+        1101,
+        279,
+        4226,
+        304,
+        825,
+        3409,
+        1172,
+        13,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "arms": {
+        "semantic": {
+          "resident": [
+            0,
+            3,
+            5
+          ],
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 1,
+              "admitted": 3,
+              "eligible_scores": {
+                "1": 0,
+                "2": 0
+              }
+            },
+            {
+              "step": 64,
+              "evicted": 2,
+              "admitted": 4,
+              "eligible_scores": {
+                "3": 4,
+                "2": 0
+              }
+            },
+            {
+              "step": 80,
+              "evicted": 4,
+              "admitted": 5,
+              "eligible_scores": {
+                "3": 4,
+                "4": 12
+              }
+            }
+          ],
+          "ids": [
+            6091,
+            652,
+            151645,
+            198
+          ],
+          "answer": "Amber\n",
+          "correct": true,
+          "last_decision": {
+            "step": 80,
+            "query_ids": [
+              3555,
+              39040,
+              572,
+              12607,
+              311,
+              279,
+              43754,
+              30,
+              20678,
+              1101
+            ],
+            "query_text": " What hue was assigned to the shipment? Give just",
+            "matches": {
+              "3": [],
+              "4": []
+            },
+            "semantic_scores": {
+              "3": {
+                "score": 0.09128962953885396,
+                "evidence_words": [
+                  "about",
+                  "afternoon",
+                  "amber",
+                  "contains",
+                  "label",
+                  "lists",
+                  "notebook",
+                  "notes",
+                  "ordinary",
+                  "parcel",
+                  "quiet"
+                ],
+                "best_matches": [
+                  {
+                    "query": "assigned",
+                    "evidence": "afternoon",
+                    "cosine": 0.046333156526088715
+                  },
+                  {
+                    "query": "hue",
+                    "evidence": "amber",
+                    "cosine": 0.06818331032991409
+                  },
+                  {
+                    "query": "shipment",
+                    "evidence": "parcel",
+                    "cosine": 0.15935242176055908
+                  }
+                ]
+              },
+              "4": {
+                "score": 0.04969422519207001,
+                "evidence_words": [
+                  "contains",
+                  "notebook",
+                  "ordinary"
+                ],
+                "best_matches": [
+                  {
+                    "query": "assigned",
+                    "evidence": "notebook",
+                    "cosine": 0.030007869005203247
+                  },
+                  {
+                    "query": "hue",
+                    "evidence": "notebook",
+                    "cosine": 0.05358937382698059
+                  },
+                  {
+                    "query": "shipment",
+                    "evidence": "notebook",
+                    "cosine": 0.06548543274402618
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "question": {
+          "resident": [
+            0,
+            4,
+            5
+          ],
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 1,
+              "admitted": 3,
+              "eligible_scores": {
+                "1": 0,
+                "2": 0
+              }
+            },
+            {
+              "step": 64,
+              "evicted": 2,
+              "admitted": 4,
+              "eligible_scores": {
+                "3": 4,
+                "2": 0
+              }
+            },
+            {
+              "step": 80,
+              "evicted": 3,
+              "admitted": 5,
+              "eligible_scores": {
+                "3": 4,
+                "4": 12
+              }
+            }
+          ],
+          "ids": [
+            785,
+            39040,
+            12607,
+            311
+          ],
+          "answer": "The hue assigned to",
+          "correct": false,
+          "last_decision": {
+            "step": 80,
+            "query_ids": [
+              3555,
+              39040,
+              572,
+              12607,
+              311,
+              279,
+              43754,
+              30,
+              20678,
+              1101
+            ],
+            "query_text": " What hue was assigned to the shipment? Give just",
+            "matches": {
+              "3": [],
+              "4": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "fact_page": 3,
+      "target": "violet",
+      "wording": "shared",
+      "prompt_ids": [
+        151644,
+        872,
+        198,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        576,
+        29309,
+        2383,
+        11469,
+        79736,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        15846,
+        25,
+        15920,
+        27501,
+        7952,
+        389,
+        279,
+        29309,
+        2383,
+        30,
+        20678,
+        1101,
+        279,
+        4226,
+        304,
+        825,
+        3409,
+        1172,
+        13,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "arms": {
+        "semantic": {
+          "resident": [
+            0,
+            3,
+            5
+          ],
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 1,
+              "admitted": 3,
+              "eligible_scores": {
+                "1": 0,
+                "2": 0
+              }
+            },
+            {
+              "step": 64,
+              "evicted": 2,
+              "admitted": 4,
+              "eligible_scores": {
+                "3": 4,
+                "2": 0
+              }
+            },
+            {
+              "step": 80,
+              "evicted": 4,
+              "admitted": 5,
+              "eligible_scores": {
+                "3": 4,
+                "4": 12
+              }
+            }
+          ],
+          "ids": [
+            85,
+            30912,
+            151645,
+            198
+          ],
+          "answer": "violet\n",
+          "correct": true,
+          "last_decision": {
+            "step": 80,
+            "query_ids": [
+              15920,
+              27501,
+              7952,
+              389,
+              279,
+              29309,
+              2383,
+              30,
+              20678,
+              1101
+            ],
+            "query_text": " Which shade appears on the parcel label? Give just",
+            "matches": {
+              "3": [
+                "label",
+                "parcel"
+              ],
+              "4": []
+            },
+            "semantic_scores": {
+              "3": {
+                "score": 0.57326590269804,
+                "evidence_words": [
+                  "about",
+                  "afternoon",
+                  "contains",
+                  "label",
+                  "lists",
+                  "notebook",
+                  "notes",
+                  "ordinary",
+                  "parcel",
+                  "quiet",
+                  "violet"
+                ],
+                "best_matches": [
+                  {
+                    "query": "appears",
+                    "evidence": "contains",
+                    "cosine": 0.16981026530265808
+                  },
+                  {
+                    "query": "label",
+                    "evidence": "label",
+                    "cosine": 1.0000011920928955
+                  },
+                  {
+                    "query": "parcel",
+                    "evidence": "parcel",
+                    "cosine": 1.0000008344650269
+                  },
+                  {
+                    "query": "shade",
+                    "evidence": "violet",
+                    "cosine": 0.12325131893157959
+                  }
+                ]
+              },
+              "4": {
+                "score": 0.08100837655365467,
+                "evidence_words": [
+                  "contains",
+                  "notebook",
+                  "ordinary"
+                ],
+                "best_matches": [
+                  {
+                    "query": "appears",
+                    "evidence": "contains",
+                    "cosine": 0.16981026530265808
+                  },
+                  {
+                    "query": "label",
+                    "evidence": "notebook",
+                    "cosine": 0.056710004806518555
+                  },
+                  {
+                    "query": "parcel",
+                    "evidence": "notebook",
+                    "cosine": 0.03981096297502518
+                  },
+                  {
+                    "query": "shade",
+                    "evidence": "notebook",
+                    "cosine": 0.05770227313041687
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "question": {
+          "resident": [
+            0,
+            3,
+            5
+          ],
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 1,
+              "admitted": 3,
+              "eligible_scores": {
+                "1": 0,
+                "2": 0
+              }
+            },
+            {
+              "step": 64,
+              "evicted": 2,
+              "admitted": 4,
+              "eligible_scores": {
+                "3": 4,
+                "2": 0
+              }
+            },
+            {
+              "step": 80,
+              "evicted": 4,
+              "admitted": 5,
+              "eligible_scores": {
+                "3": 4,
+                "4": 12
+              }
+            }
+          ],
+          "ids": [
+            85,
+            30912,
+            151645,
+            198
+          ],
+          "answer": "violet\n",
+          "correct": true,
+          "last_decision": {
+            "step": 80,
+            "query_ids": [
+              15920,
+              27501,
+              7952,
+              389,
+              279,
+              29309,
+              2383,
+              30,
+              20678,
+              1101
+            ],
+            "query_text": " Which shade appears on the parcel label? Give just",
+            "matches": {
+              "3": [
+                "label",
+                "parcel"
+              ],
+              "4": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "fact_page": 3,
+      "target": "violet",
+      "wording": "paraphrase",
+      "prompt_ids": [
+        151644,
+        872,
+        198,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        576,
+        29309,
+        2383,
+        11469,
+        79736,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        15846,
+        25,
+        3555,
+        39040,
+        572,
+        12607,
+        311,
+        279,
+        43754,
+        30,
+        20678,
+        1101,
+        279,
+        4226,
+        304,
+        825,
+        3409,
+        1172,
+        13,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "arms": {
+        "semantic": {
+          "resident": [
+            0,
+            3,
+            5
+          ],
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 1,
+              "admitted": 3,
+              "eligible_scores": {
+                "1": 0,
+                "2": 0
+              }
+            },
+            {
+              "step": 64,
+              "evicted": 2,
+              "admitted": 4,
+              "eligible_scores": {
+                "3": 4,
+                "2": 0
+              }
+            },
+            {
+              "step": 80,
+              "evicted": 4,
+              "admitted": 5,
+              "eligible_scores": {
+                "3": 4,
+                "4": 12
+              }
+            }
+          ],
+          "ids": [
+            85,
+            30912,
+            151645,
+            198
+          ],
+          "answer": "violet\n",
+          "correct": true,
+          "last_decision": {
+            "step": 80,
+            "query_ids": [
+              3555,
+              39040,
+              572,
+              12607,
+              311,
+              279,
+              43754,
+              30,
+              20678,
+              1101
+            ],
+            "query_text": " What hue was assigned to the shipment? Give just",
+            "matches": {
+              "3": [],
+              "4": []
+            },
+            "semantic_scores": {
+              "3": {
+                "score": 0.11385723700126012,
+                "evidence_words": [
+                  "about",
+                  "afternoon",
+                  "contains",
+                  "label",
+                  "lists",
+                  "notebook",
+                  "notes",
+                  "ordinary",
+                  "parcel",
+                  "quiet",
+                  "violet"
+                ],
+                "best_matches": [
+                  {
+                    "query": "assigned",
+                    "evidence": "afternoon",
+                    "cosine": 0.046333156526088715
+                  },
+                  {
+                    "query": "hue",
+                    "evidence": "violet",
+                    "cosine": 0.13588613271713257
+                  },
+                  {
+                    "query": "shipment",
+                    "evidence": "parcel",
+                    "cosine": 0.15935242176055908
+                  }
+                ]
+              },
+              "4": {
+                "score": 0.04969422519207001,
+                "evidence_words": [
+                  "contains",
+                  "notebook",
+                  "ordinary"
+                ],
+                "best_matches": [
+                  {
+                    "query": "assigned",
+                    "evidence": "notebook",
+                    "cosine": 0.030007869005203247
+                  },
+                  {
+                    "query": "hue",
+                    "evidence": "notebook",
+                    "cosine": 0.05358937382698059
+                  },
+                  {
+                    "query": "shipment",
+                    "evidence": "notebook",
+                    "cosine": 0.06548543274402618
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "question": {
+          "resident": [
+            0,
+            4,
+            5
+          ],
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 1,
+              "admitted": 3,
+              "eligible_scores": {
+                "1": 0,
+                "2": 0
+              }
+            },
+            {
+              "step": 64,
+              "evicted": 2,
+              "admitted": 4,
+              "eligible_scores": {
+                "3": 4,
+                "2": 0
+              }
+            },
+            {
+              "step": 80,
+              "evicted": 3,
+              "admitted": 5,
+              "eligible_scores": {
+                "3": 4,
+                "4": 12
+              }
+            }
+          ],
+          "ids": [
+            785,
+            39040,
+            12607,
+            311
+          ],
+          "answer": "The hue assigned to",
+          "correct": false,
+          "last_decision": {
+            "step": 80,
+            "query_ids": [
+              3555,
+              39040,
+              572,
+              12607,
+              311,
+              279,
+              43754,
+              30,
+              20678,
+              1101
+            ],
+            "query_text": " What hue was assigned to the shipment? Give just",
+            "matches": {
+              "3": [],
+              "4": []
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -22,6 +22,8 @@ A [three-slot token-novelty test](docs/EXPERIMENT.md#selecting-a-middle-page-fro
 
 Using the [observed question prefix](docs/EXPERIMENT.md#question-aware-eviction-from-an-observed-prefix) to rank eligible pages restored three-slot recall on 4/4 fresh prompts sharing words with the fact. A paraphrase with no shared content words scored 0/4.
 
+On those same four paraphrase cases, [semantic scoring with frozen Qwen input embeddings](docs/EXPERIMENT.md#semantic-eviction-on-the-same-marked-question-prefix) retained the fact page and answered correctly in 4/4 at three slots. Exact-word matching reproduced 0/4.
+
 ## Unified cost model prototype
 
 The first CPU-only pieces of the proposed unified decision engine are in [`foundry/`](foundry/README.md). The C11 model provides per-GPU, per-prefix EWMA estimates and a conservative reload-versus-recompute scorer; a separate synthetic replay compares true LRU, an explicitly privileged oracle reuse-rank comparator, and slack-priced admission with LRU eviction. These are not calibrated end-to-end, are not integrated into vLLM, and do not establish a serving speedup. The replay uses synthetic reuse hints and modeled latency costs; historical trace ingestion and uncertainty estimates remain next. New Foundry decision logic and tooling are C11; historical experiments remain in their original languages. The request-327 anomaly is grounded against archived traces and has isolated L4 and controlled-pair H100 probes; see [`docs/327-probe-plan.md`](docs/327-probe-plan.md).
