@@ -1,4 +1,5 @@
 """Causal, marked-question diagnostic. Run from m3 after preparing the M3 fixture."""
+import argparse
 import hashlib
 import json
 import re
@@ -64,6 +65,48 @@ class QuestionCache(BudgetCache):
                 del page[-len(self.marker):]
 
 
+class SemanticCache(QuestionCache):
+    """Late interaction over frozen Qwen input embeddings for observed content words."""
+    def __init__(self, cfg, tok, embeddings):
+        super().__init__(cfg, tok)
+        self.embeddings = embeddings
+        self.semantic_scores = {}
+
+    def word_vectors(self, words):
+        vectors = []
+        for word in words:
+            ids = self.tok.encode(" " + word, add_special_tokens=False)
+            vectors.append(self.embeddings[torch.tensor(ids)].mean(0))
+        return torch.nn.functional.normalize(torch.stack(vectors), dim=1)
+
+    def prepare(self, start, end):
+        self.semantic_scores.clear()
+        if self.started and start % self.page_size == 0:
+            query = sorted(self.words(self.query))
+            q = self.word_vectors(query) if query else None
+            for slot, value in enumerate(self.page_ids.tolist()):
+                if value <= 0:
+                    continue
+                evidence = sorted(self.words(self.context[value]))
+                details = []
+                if q is not None and evidence:
+                    scores, indices = (q @ self.word_vectors(evidence).T).max(dim=1)
+                    details = [dict(query=word, evidence=evidence[i], cosine=float(score))
+                               for word, i, score in zip(query, indices.tolist(), scores)]
+                self.semantic_scores[value] = dict(
+                    score=sum(d["cosine"] for d in details)/len(details) if details else -1.0,
+                    evidence_words=evidence, best_matches=details)
+        positions = super().prepare(start, end)
+        if self.semantic_scores:
+            self.final["semantic_scores"] = self.semantic_scores.copy()
+        return positions
+
+    def eviction_score(self, slot):
+        page = int(self.page_ids[slot])
+        similarity = self.semantic_scores.get(page, {}).get("score", 0.0)
+        return similarity, BudgetCache.eviction_score(self, slot)
+
+
 def make_prompt(tok, page, color, question):
     enc = lambda s: tok.encode(s, add_special_tokens=False)
     header = enc("<|im_start|>user\n")
@@ -78,6 +121,9 @@ def make_prompt(tok, page, color, question):
 
 @torch.inference_mode()
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--semantic", action="store_true")
+    semantic = parser.parse_args().semantic
     torch.set_num_threads(4)
     with open("m3.gguf", "rb") as f:
         digest = hashlib.file_digest(f, "sha256").hexdigest()
@@ -95,10 +141,14 @@ def main():
             for wording, question in QUESTIONS.items():
                 ids = make_prompt(tok, page, color, question)
                 row = dict(fact_page=page, target=color, wording=wording, prompt_ids=ids.tolist(), arms={})
-                for arm in ("full", "novelty", "question"):
-                    cache = (QuestionCache(cfg, tok) if arm == "question" else
-                             BudgetCache(cfg, 96, 6 if arm=="full" else 3,
-                                         "full" if arm=="full" else "pinned_novelty", []))
+                for arm in (("semantic", "question") if semantic else ("full", "novelty", "question")):
+                    if arm == "semantic":
+                        cache = SemanticCache(cfg, tok, weights["model.embed_tokens.weight"])
+                    elif arm == "question":
+                        cache = QuestionCache(cfg, tok)
+                    else:
+                        cache = BudgetCache(cfg, 96, 6 if arm=="full" else 3,
+                                            "full" if arm=="full" else "pinned_novelty", [])
                     for chunk in ids.split(16):
                         logits = forward(chunk, weights, cfg, cache, linear)
                     resident = sorted(cache.page_ids.tolist())
@@ -110,13 +160,13 @@ def main():
                     words = re.findall("[a-z]+", answer.lower())
                     detail = dict(resident=resident, evictions=cache.events, ids=output,
                                   answer=answer, correct=bool(words and words[0] == color))
-                    if arm=="question":
+                    if arm in ("question", "semantic"):
                         assert cache.final["step"] == 80 and cache.final["query_ids"]
                         detail["last_decision"] = cache.final
                     row["arms"][arm] = detail
                 rows.append(row)
                 print("Completed", page,color,wording,flush=True)
-    Path("question.json").write_text(json.dumps(dict(gguf_sha256=digest,cases=rows)))
+    Path("semantic.json" if semantic else "question.json").write_text(json.dumps(dict(gguf_sha256=digest,cases=rows)))
 
 
 if __name__ == "__main__":
