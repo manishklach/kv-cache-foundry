@@ -26,3 +26,7 @@ Each trial used five prompt tokens and three timed incremental tokens. This yiel
 Reproduction instructions are in cpu-engine/m3/README.md. Raw initial and paired profiles, per-trial times, tolerances, token IDs and GGUF hash are in cpu-engine/results/sydney-i4i-xlarge/m3/. Final billed cost is unverified until an invoice or billing record confirms it.
 
 AWS confirmed M3 instance termination and deletion of the temporary security group.
+
+## M4 — full-cache page parity
+
+On 2026-11-30, seven comparisons spanning 15–33 tokens passed on Qwen3-4B-Instruct-2507 Q4_0 on a Sydney i4i.xlarge. The runner verified the packed GGUF checksum from M3 and used the same AVX2 kernel and four CPU threads. All greedy IDs matched. Resident page payload grew from 4.5 MiB at 16 tokens to 9 MiB at 17 and 13.5 MiB at 33. The local Qwen3-0.6B FP32 check also passed all seven comparisons. These runs establish correctness of paged storage with dense attention. The fixed-budget quality and timing comparison is pending. [4B per-prefix errors and bytes](../cpu-engine/results/sydney-i4i-xlarge/m4-paging-parity.json) · [Local 0.6B results](../cpu-engine/results/local-qwen3-0.6b/paging-parity.json) · [Reproduction and M4 plan](cpu-cache-pressure.md)

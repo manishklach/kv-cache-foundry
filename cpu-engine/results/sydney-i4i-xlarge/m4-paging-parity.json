@@ -1,0 +1,61 @@
+{
+  "gguf_sha256": "07a1d4350ded5161233cde7ddd08b0868692e5a3626e4bf9c5529ce6780d297e",
+  "checks": [
+    {
+      "start": 0,
+      "end": 15,
+      "pages": 1,
+      "kv_payload_bytes": 4718592,
+      "greedy": 785,
+      "max_error": 0.0
+    },
+    {
+      "start": 15,
+      "end": 16,
+      "pages": 1,
+      "kv_payload_bytes": 4718592,
+      "greedy": 6864,
+      "max_error": 0.0
+    },
+    {
+      "start": 16,
+      "end": 17,
+      "pages": 2,
+      "kv_payload_bytes": 9437184,
+      "greedy": 315,
+      "max_error": 0.0
+    },
+    {
+      "start": 17,
+      "end": 33,
+      "pages": 3,
+      "kv_payload_bytes": 14155776,
+      "greedy": 9822,
+      "max_error": 0.0
+    },
+    {
+      "start": 0,
+      "end": 17,
+      "pages": 2,
+      "kv_payload_bytes": 9437184,
+      "greedy": 315,
+      "max_error": 0.0
+    },
+    {
+      "start": 17,
+      "end": 33,
+      "pages": 3,
+      "kv_payload_bytes": 14155776,
+      "greedy": 9822,
+      "max_error": 0.0
+    },
+    {
+      "start": 0,
+      "end": 33,
+      "pages": 3,
+      "kv_payload_bytes": 14155776,
+      "greedy": 9822,
+      "max_error": 0.0
+    }
+  ]
+}
