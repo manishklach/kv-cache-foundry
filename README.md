@@ -2,6 +2,8 @@
 
 KV Cache Foundry studies how an inference engine spends time and memory during token generation. The CPU decoder follows Qwen from a reference logit check through incremental KV caching and a quantized C kernel. The GPU experiments cover live vLLM admission and eviction, decode-aware llama.cpp transfers, and C/CUDA benchmarks on NVIDIA and AMD hardware.
 
+The v0.4.0 release collects the CPU decoder milestones, GPU profiling work and replay baselines. [Release notes and reproduction links](docs/release-v0.4.0.md)
+
 ## CPU decoder on EC2
 
 | Question | Finding on a four-vCPU Sydney i4i.xlarge |
