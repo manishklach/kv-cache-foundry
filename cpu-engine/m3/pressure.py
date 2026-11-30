@@ -47,9 +47,10 @@ def main():
     parser.add_argument("--crossed", action="store_true", help="Run the four-case protected-page quality experiment")
     parser.add_argument("--middle", action="store_true", help="Compare protected policies on middle-page facts")
     parser.add_argument("--sweep", type=Path, metavar="MIDDLE_JSON", help="Replay saved middle-page prompt IDs")
+    parser.add_argument("--novelty", type=Path, metavar="MIDDLE_JSON", help="Test causal token novelty at three slots")
     args = parser.parse_args()
-    crossed, middle = args.crossed, args.middle or args.sweep is not None
-    if crossed and middle:
+    crossed, middle = args.crossed, args.middle or bool(args.sweep or args.novelty)
+    if sum(map(bool, (args.crossed, args.middle, args.sweep, args.novelty))) > 1:
         parser.error("Choose one experiment")
     torch.set_num_threads(4)
     cfg = Qwen3Config.from_pretrained("model")
@@ -68,14 +69,23 @@ def main():
         cases += [(True, "green"), (False, "blue")]
     if middle:
         cases = [(page, color) for page in (2, 3) for color in ("blue", "green", "red")]
-    if args.sweep:
-        previous = json.loads(args.sweep.read_text())
+    fixture = args.sweep or args.novelty
+    if fixture:
+        previous = json.loads(fixture.read_text())
         assert previous["gguf_sha256"] == digest
         saved = {(c["fact_page"], c["target"]): c["prompt_ids"] for c in previous["cases"]}
         assert set(saved) == set(cases)
-    for position, target in cases:
+    variants = [(position, target, False) for position, target in cases]
+    if args.novelty:
+        variants += [(position, target, True) for position, target in cases]
+    for position, target, distractor in variants:
         if middle:
-            ids = torch.tensor(saved[position, target]) if args.sweep else middle_prompt(tok, position, target)
+            ids = torch.tensor(saved[position, target]) if fixture else middle_prompt(tok, position, target)
+            if distractor:
+                offset = 16 * (5 - position)
+                sentence = tok.encode(" The secret metal is silver.", add_special_tokens=False)
+                assert len(sentence) <= 16
+                ids[offset:offset+len(sentence)] = torch.tensor(sentence)
             label = f"page-{position}"
         else:
             ids = prompt(tok, position, target)
@@ -85,6 +95,8 @@ def main():
                    diagnostics={}, trials=[])
         if middle:
             row["fact_page"] = position
+        if args.novelty:
+            row["distractor_page"] = 5 - position if distractor else None
         report["cases"].append(row)
         refcache = KVCache(cfg.num_hidden_layers, cfg.num_key_value_heads, 96, cfg.head_dim, torch.float32)
         ref = forward(ids, weights, cfg, refcache, linear)
@@ -126,6 +138,8 @@ def main():
             policies.append("pinned_recent")
         if middle:
             policies = ["full", "pinned_recent", "pinned_past"]
+        if args.novelty:
+            policies = ["full", "pinned_novelty"]
         if args.sweep:
             for slots in (4, 5):
                 for policy in ("pinned_recent", "pinned_past"):
@@ -137,7 +151,7 @@ def main():
         for repeat in range(0 if crossed or middle else 3):
             for policy in policies[repeat:]+policies[:repeat]:
                 row["trials"].append(run(policy, False))
-        Path("sweep.json" if args.sweep else "middle.json" if middle else "crossed.json" if crossed else "pressure.json").write_text(json.dumps(report))
+        Path("novelty.json" if args.novelty else "sweep.json" if args.sweep else "middle.json" if middle else "crossed.json" if crossed else "pressure.json").write_text(json.dumps(report))
         print("Completed", row["position"], flush=True)
 
 

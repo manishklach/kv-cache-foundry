@@ -104,6 +104,8 @@ def forward(ids, weights, cfg, cache=None, linear=F.linear):
         x = x + linear(gated, weight("mlp.down_proj"))
 
     if cache is not None:
+        if getattr(cache, "policy", None) == "pinned_novelty":
+            cache.record_novelty(start, ids)
         cache.length = end
     last = normalize(x[-1], weights["model.norm.weight"], cfg.rms_norm_eps)
     return linear(last, weights["lm_head.weight"])
