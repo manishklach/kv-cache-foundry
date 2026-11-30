@@ -112,3 +112,16 @@ The three-slot novelty policy retained the target at answer time on 0/6 original
 On every original prompt, the novelty rule initially kept the fact over ordinary filler. The fact page contained four token occurrences absent from the opening page. Page 4, where the question begins, contained five. At admission of page 5, the cache discarded the fact and finished with pages 0, 4 and 5. On the distractor variants the unrelated metal fact also scored four; ties favored the more recent page. The result identifies a failure of token novelty as a proxy for future need on this template. It does not establish a limit on other causal selection rules.
 
 We verified every logged candidate score from the original token IDs, every victim against the frozen tie rule, and final residency against the eviction logs. The 24 diagnostic runs used the same Sydney i4i.xlarge CPU configuration and M3 GGUF. Reproduction instructions are in the [protocol](cpu-cache-pressure.md#three-slot-selection-from-observed-token-ids). [Raw answers, eligible-page scores and eviction logs](../cpu-engine/results/sydney-i4i-xlarge/m4-novelty.json)
+
+## Question-aware eviction from an observed prefix
+
+On a Sydney CPU-only i4i.xlarge the Q4_0 Qwen3-4B decoder completed eight fresh 92-token prompts per arm. All three arms used identical IDs in each case. With three 16-token slots (13.5 MiB KV payload), the question-aware arm retained the fact through the last eviction and answered correctly on all four shared-word cases. It evicted the fact and missed all four paraphrases. Both page positions and both colors showed the same pattern.
+
+| Wording | Full cache: retained / correct | Three-slot novelty | Three-slot question-aware |
+| --- | --- | --- | --- |
+| Which shade appears on the parcel label? | 4/4 · 4/4 | 0/4 · 0/4 | 4/4 · 4/4 |
+| What hue was assigned to the shipment? | 4/4 · 4/4 | 0/4 · 0/4 | 0/4 · 0/4 |
+
+The arms made identical evictions before the question. At token 80, the observed shared-word prefix matched “parcel” and “label” on the fact page. That page survived alongside pages 0 and 5. The paraphrase had no eligible word match, so the tie rule retained page 4 and the decoder produced “The hue assigned to” in all four cases. The question prefix was located using an explicit delimiter. The experiment establishes a lexical effect on these two phrasings; semantic matching and recognition of an unmarked question remain open.
+
+Run `OMP_NUM_THREADS=4 python question.py` in the prepared cpu-engine/m3 directory. We verified observed prefix IDs against the pre-eviction prompt slice, recomputed word matches and eviction choices, and checked first-word accuracy against the recorded output tokens' decoded text. [Protocol](cpu-cache-pressure.md#causal-question-aware-last-eviction) · [Raw traces and answers](../cpu-engine/results/sydney-i4i-xlarge/m4-question.json)
