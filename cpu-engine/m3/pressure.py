@@ -1,0 +1,89 @@
+"""Run from m3 with the M3 fixture, compiled AVX2 kernel and pinned tokenizer."""
+import hashlib
+import json
+import re
+from time import perf_counter
+from pathlib import Path
+
+import gguf
+import torch
+from transformers import AutoTokenizer, Qwen3Config
+
+from benchmark import Matrix, load_kernel
+from budget_cache import BudgetCache
+from decoder import KVCache, forward
+
+
+def prompt(tok, early):
+    before = "<|im_start|>user\n"
+    fact = "The secret color is " + ("blue" if early else "green") + ". "
+    after = "What is the secret color? Answer with only the color.<|im_end|>\n<|im_start|>assistant\n"
+    encode = lambda text: tok.encode(text, add_special_tokens=False)
+    left = encode(before + (fact if early else ""))
+    right = encode(("" if early else fact) + after)
+    filler = encode(" The notebook contains ordinary notes about a quiet afternoon.") * 20
+    return torch.tensor(left + filler[:92-len(left)-len(right)] + right)
+
+
+@torch.inference_mode()
+def main():
+    torch.set_num_threads(4)
+    cfg = Qwen3Config.from_pretrained("model")
+    tok = AutoTokenizer.from_pretrained("model")
+    reader = gguf.GGUFReader("m3.gguf")
+    weights = {t.name: Matrix(t) if t.tensor_type == gguf.GGMLQuantizationType.Q4_0
+               else torch.from_numpy(t.data.copy()) for t in reader.tensors}
+    weights["lm_head.weight"] = weights["model.embed_tokens.weight"]
+    linear = load_kernel("avx2.so")
+    with open("m3.gguf", "rb") as f:
+        digest = hashlib.file_digest(f, "sha256").hexdigest()
+    assert digest == "07a1d4350ded5161233cde7ddd08b0868692e5a3626e4bf9c5529ce6780d297e"
+    report = dict(gguf_sha256=digest, cases=[])
+    for early in (True, False):
+        ids = prompt(tok, early)
+        assert len(ids) == 92
+        target = "blue" if early else "green"
+        row = dict(position="early" if early else "recent", target=target, prompt_ids=ids.tolist(),
+                   diagnostics={}, trials=[])
+        report["cases"].append(row)
+        refcache = KVCache(cfg.num_hidden_layers, cfg.num_key_value_heads, 96, cfg.head_dim, torch.float32)
+        ref = forward(ids, weights, cfg, refcache, linear)
+        def run(policy, diagnostics):
+            events = [] if diagnostics else None
+            cache = BudgetCache(cfg, 96, 6 if policy == "full" else 3, policy, events)
+            start = perf_counter()
+            for chunk in ids.split(16):
+                logits = forward(chunk, weights, cfg, cache, linear)
+            token = logits.argmax().reshape(1)
+            first = perf_counter()
+            first_logits = logits
+            tokens = [int(token)]
+            for _ in range(3):
+                token = forward(token, weights, cfg, cache, linear).argmax().reshape(1)
+                tokens.append(int(token))
+            end = perf_counter()
+            if not diagnostics:
+                return dict(policy=policy, ttft_ms=1000*(first-start), tpot_ms=1000*(end-first)/3)
+            if policy == "full":
+                torch.testing.assert_close(first_logits, ref, atol=0.002, rtol=0.0001)
+                assert tokens[0] == int(ref.argmax())
+            else:
+                assert len(events) == 3
+            decoded = tok.decode(tokens, skip_special_tokens=True)
+            words = re.findall(r"[a-z]+", decoded.lower())
+            return dict(ids=tokens, text=decoded, correct=bool(words and words[0]==target),
+                        max_prompt_logit_error=float((first_logits-ref).abs().max()), evictions=events,
+                        resident_bytes=cache.data.nbytes, table_score_bytes=cache.page_ids.nbytes+cache.scores.nbytes,
+                        peak_layer_gather_bytes=cache.gather_peak)
+        policies = ["full", "recent", "past"]
+        for policy in policies:
+            row["diagnostics"][policy] = run(policy, True)
+        for repeat in range(3):
+            for policy in policies[repeat:]+policies[:repeat]:
+                row["trials"].append(run(policy, False))
+        Path("pressure.json").write_text(json.dumps(report))
+        print("Completed", row["position"], flush=True)
+
+
+if __name__ == "__main__":
+    main()

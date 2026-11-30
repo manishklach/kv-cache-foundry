@@ -67,7 +67,9 @@ def forward(ids, weights, cfg, cache=None, linear=F.linear):
     positions = torch.arange(start, end, dtype=x.dtype)
     frequencies = 1 / cfg.rope_theta ** (torch.arange(0, width, 2) / width)
     angles = torch.outer(positions, frequencies).repeat(1, 2)
-    mask = torch.arange(end)[None, :] > positions[:, None]
+    key_positions = cache.prepare(start, end) if hasattr(cache, "prepare") else torch.arange(end)
+    mask = key_positions[None, :] > positions[:, None]
+    observe = cache.observe if getattr(cache, "policy", None) == "past" else None
 
     def rotate(t):
         a, b = t.chunk(2, dim=-1)
@@ -92,7 +94,10 @@ def forward(ids, weights, cfg, cache=None, linear=F.linear):
         k = k.repeat_interleave(repeats, dim=0)
         v = v.repeat_interleave(repeats, dim=0)
         scores = (q @ k.transpose(-1, -2)) * width ** -0.5
-        attended = scores.masked_fill(mask, -torch.inf).softmax(-1) @ v
+        probabilities = scores.masked_fill(mask, -torch.inf).softmax(-1)
+        if observe is not None:
+            observe(probabilities)
+        attended = probabilities @ v
         x = x + linear(attended.transpose(0, 1).reshape(len(ids), -1), weight("self_attn.o_proj"))
         h = normalize(x, weight("post_attention_layernorm"), cfg.rms_norm_eps)
         gated = F.silu(linear(h, weight("mlp.gate_proj"))) * linear(h, weight("mlp.up_proj"))

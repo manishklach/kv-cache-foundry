@@ -1,0 +1,60 @@
+"""Fixed pool of 16-token KV slots for batch-one page eviction experiments."""
+import torch
+
+
+class BudgetCache:
+    page_size = 16
+
+    def __init__(self, cfg, capacity, slots, policy, events=None):
+        if policy not in ("full", "recent", "past") or slots < 1:
+            raise ValueError("Invalid cache configuration")
+        self.capacity = capacity
+        self.policy = policy
+        self.events = events
+        self.length = 0
+        self.data = torch.empty(cfg.num_hidden_layers, 2, slots, cfg.num_key_value_heads,
+                                self.page_size, cfg.head_dim)
+        self.page_ids = torch.full((slots,), -1, dtype=torch.int64)
+        self.scores = torch.zeros(slots, dtype=torch.float64)
+        self.gather_peak = 0
+
+    def prepare(self, start, end):
+        page = start // self.page_size
+        if page != (end - 1) // self.page_size:
+            raise ValueError("Split input at a page boundary before appending")
+        if start % self.page_size == 0:
+            free = (self.page_ids < 0).nonzero()
+            if len(free):
+                self.slot = int(free[0].item())
+            else:
+                if self.policy == "full":
+                    raise ValueError("Full cache exhausted")
+                self.slot = min(range(len(self.page_ids)), key=lambda i: (
+                    float(self.scores[i]) if self.policy == "past" else 0, int(self.page_ids[i])))
+                if self.events is not None:
+                    self.events.append(dict(step=start, evicted=int(self.page_ids[self.slot]), admitted=page))
+            self.page_ids[self.slot] = page
+            self.scores[self.slot] = 0
+        self.order = sorted((i for i in range(len(self.page_ids)) if self.page_ids[i] >= 0),
+                            key=lambda i: int(self.page_ids[i]))
+        self.widths = [min(self.page_size, end - int(self.page_ids[i])*self.page_size) for i in self.order]
+        if self.policy == "past":
+            self.scores *= 0.9
+        return torch.cat([torch.arange(int(self.page_ids[i])*self.page_size,
+                                       int(self.page_ids[i])*self.page_size + width)
+                          for i, width in zip(self.order, self.widths)])
+
+    def append_layer(self, layer, start, k, v):
+        offset = start % self.page_size
+        dst = self.data[layer, :, self.slot, :, offset:offset+k.shape[1]]
+        dst[0].copy_(k)
+        dst[1].copy_(v)
+        gathered = torch.cat([self.data[layer, :, i, :, :width]
+                              for i, width in zip(self.order, self.widths)], dim=2)
+        self.gather_peak = max(self.gather_peak, gathered.numel()*gathered.element_size())
+        return gathered.unbind(0)
+
+    def observe(self, probabilities):
+        mass = probabilities[:, -1, :].mean(0)
+        for slot, block in zip(self.order, mass.split(self.widths)):
+            self.scores[slot] += block.sum().item() / self.data.shape[0]
