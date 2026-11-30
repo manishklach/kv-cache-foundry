@@ -132,7 +132,7 @@ def shipment_cases(tok):
             ids += filler[:64-len(ids)]
             ids += enc(f" The {second} shipment label is {colors[second]}.")
             for shipment, cue in (("rail", "train"), ("air", "plane")):
-                suffix = enc(f" Question: For the {cue} consignment, what hue is on its tag? One word.<|im_end|>\n<|im_start|>assistant\n")
+                suffix = enc(f" Question: For the {cue} consignment, what hue marks it? One word.<|im_end|>\n<|im_start|>assistant\n")
                 prompt = ids + suffix
                 assert 80 < len(prompt) <= 93 and cue in tok.decode(prompt[64:80])
                 page = 3 if shipment == first else 4
