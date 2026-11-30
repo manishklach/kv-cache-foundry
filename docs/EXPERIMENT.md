@@ -135,3 +135,16 @@ On the amber prompts, the fact page scored 0.0913 against 0.0588 or 0.0497 for i
 This is a quality result for one paraphrase, two values and two page positions. The competing page contained filler before the question delimiter. A test with a plausible competing shipment fact and new paraphrases would measure discrimination between relevant candidates. Timing and scorer overhead were outside this run.
 
 Reproduce in the prepared M3 directory with `OMP_NUM_THREADS=4 python question.py --semantic`. The run used CPU-only Sydney i4i.xlarge hardware and the same Q4_0 fixture and prompt IDs as the lexical run. We verified the observed prefix slices, candidate words, mean cosine scores, eviction choices, decoded answers and exact lexical-control records. [Raw scores and outputs](../cpu-engine/results/sydney-i4i-xlarge/m4-semantic.json) · [Frozen protocol](cpu-cache-pressure.md#semantic-similarity-with-a-partial-question)
+
+## Two competing shipments at three slots
+
+Both middle fact pages were eligible at token 80 in all eight prompts. One gave the rail shipment's color and the other the air shipment's color. The question prefix differed by exactly one token (train or plane) within each of four matched pairs. We swapped both shipment order and color assignment. The frozen semantic selector retained the requested shipment in 6/8 cases, compared with 4/8 for exact-word matching. Both answered 2/8 correctly. Full cache retained both and answered 4/8.
+
+| Requested shipment | Semantic target retained | Semantic first-word correct | Full-cache first-word correct |
+| --- | ---: | ---: | ---: |
+| Rail, queried as train | 4/4 | 2/4 | 4/4 |
+| Air, queried as plane | 2/4 | 0/4 | 0/4 |
+
+Query reversal selected the other correct page in two of four matched pairs. Both were air-first passages. With rail first the scorer kept page 3 for both cues. No pair yielded both correct answers. Semantic eviction preserved the requested fact but missed the answer in 4/8 cases. Page 4 contained the query prefix as well as the second fact. All six times the semantic policy discarded page 4 its output began “The one word that”. This layout couples loss of a fact with loss of the question cue. The comparison cannot isolate which caused a generation error. Under the frozen four-token, first-word scoring rule the full control also missed all plane questions.
+
+Run `OMP_NUM_THREADS=4 python question.py --shipments` with the M3 fixture. The first setup was terminated after a local token-count check found the draft instruction exceeded the planned decode capacity. We shortened that instruction before evaluation; all reported prompts have 92 tokens. Verification checked both candidate pages, the observed prefix against input positions strictly before 80, absence of query text in candidate evidence, eviction ranking, decoded outputs and the single-token difference in each pair. [Protocol](cpu-cache-pressure.md#competing-shipment-facts) · [Raw results](../cpu-engine/results/sydney-i4i-xlarge/m4-shipments.json)

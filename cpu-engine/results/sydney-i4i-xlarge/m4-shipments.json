@@ -1,0 +1,2477 @@
+{
+  "gguf_sha256": "07a1d4350ded5161233cde7ddd08b0868692e5a3626e4bf9c5529ce6780d297e",
+  "cases": [
+    {
+      "first_shipment": "rail",
+      "colors": {
+        "rail": "amber",
+        "air": "violet"
+      },
+      "queried_shipment": "rail",
+      "cue": "train",
+      "fact_page": 3,
+      "target": "amber",
+      "prompt_ids": [
+        151644,
+        872,
+        198,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        576,
+        13569,
+        43754,
+        2383,
+        374,
+        67605,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        576,
+        3720,
+        43754,
+        2383,
+        374,
+        79736,
+        13,
+        15846,
+        25,
+        1752,
+        279,
+        5426,
+        1585,
+        3531,
+        11,
+        1128,
+        39040,
+        15423,
+        432,
+        30,
+        3776,
+        3409,
+        13,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "arms": {
+        "full": {
+          "resident": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "evictions": [],
+          "ids": [
+            6091,
+            652,
+            151645,
+            151643
+          ],
+          "answer": "Amber",
+          "correct": true
+        },
+        "question": {
+          "resident": [
+            0,
+            4,
+            5
+          ],
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 1,
+              "admitted": 3,
+              "eligible_scores": {
+                "1": 0,
+                "2": 0
+              }
+            },
+            {
+              "step": 64,
+              "evicted": 2,
+              "admitted": 4,
+              "eligible_scores": {
+                "3": 5,
+                "2": 0
+              }
+            },
+            {
+              "step": 80,
+              "evicted": 3,
+              "admitted": 5,
+              "eligible_scores": {
+                "3": 5,
+                "4": 14
+              }
+            }
+          ],
+          "ids": [
+            785,
+            3405,
+            17064,
+            25
+          ],
+          "answer": "The question asks:",
+          "correct": false,
+          "last_decision": {
+            "step": 80,
+            "query_ids": [
+              1752,
+              279,
+              5426,
+              1585,
+              3531,
+              11,
+              1128
+            ],
+            "query_text": " For the train consignment, what",
+            "matches": {
+              "3": [],
+              "4": []
+            }
+          }
+        },
+        "semantic": {
+          "resident": [
+            0,
+            3,
+            5
+          ],
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 1,
+              "admitted": 3,
+              "eligible_scores": {
+                "1": 0,
+                "2": 0
+              }
+            },
+            {
+              "step": 64,
+              "evicted": 2,
+              "admitted": 4,
+              "eligible_scores": {
+                "3": 5,
+                "2": 0
+              }
+            },
+            {
+              "step": 80,
+              "evicted": 4,
+              "admitted": 5,
+              "eligible_scores": {
+                "3": 5,
+                "4": 14
+              }
+            }
+          ],
+          "ids": [
+            785,
+            825,
+            3409,
+            429
+          ],
+          "answer": "The one word that",
+          "correct": false,
+          "last_decision": {
+            "step": 80,
+            "query_ids": [
+              1752,
+              279,
+              5426,
+              1585,
+              3531,
+              11,
+              1128
+            ],
+            "query_text": " For the train consignment, what",
+            "matches": {
+              "3": [],
+              "4": []
+            },
+            "semantic_scores": {
+              "3": {
+                "score": 0.2292070339123408,
+                "evidence_words": [
+                  "about",
+                  "afternoon",
+                  "amber",
+                  "contains",
+                  "label",
+                  "notebook",
+                  "notes",
+                  "ordinary",
+                  "quiet",
+                  "rail",
+                  "shipment"
+                ],
+                "best_matches": [
+                  {
+                    "query": "consignment",
+                    "evidence": "shipment",
+                    "cosine": 0.13876669108867645
+                  },
+                  {
+                    "query": "for",
+                    "evidence": "about",
+                    "cosine": 0.13450485467910767
+                  },
+                  {
+                    "query": "train",
+                    "evidence": "rail",
+                    "cosine": 0.4143495559692383
+                  }
+                ]
+              },
+              "4": {
+                "score": 0.07653381302952766,
+                "evidence_words": [
+                  "air",
+                  "label",
+                  "shipment",
+                  "violet"
+                ],
+                "best_matches": [
+                  {
+                    "query": "consignment",
+                    "evidence": "shipment",
+                    "cosine": 0.13876669108867645
+                  },
+                  {
+                    "query": "for",
+                    "evidence": "air",
+                    "cosine": 0.03178003057837486
+                  },
+                  {
+                    "query": "train",
+                    "evidence": "shipment",
+                    "cosine": 0.05905471742153168
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "first_shipment": "rail",
+      "colors": {
+        "rail": "amber",
+        "air": "violet"
+      },
+      "queried_shipment": "air",
+      "cue": "plane",
+      "fact_page": 4,
+      "target": "violet",
+      "prompt_ids": [
+        151644,
+        872,
+        198,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        576,
+        13569,
+        43754,
+        2383,
+        374,
+        67605,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        576,
+        3720,
+        43754,
+        2383,
+        374,
+        79736,
+        13,
+        15846,
+        25,
+        1752,
+        279,
+        11031,
+        1585,
+        3531,
+        11,
+        1128,
+        39040,
+        15423,
+        432,
+        30,
+        3776,
+        3409,
+        13,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "arms": {
+        "full": {
+          "resident": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "evictions": [],
+          "ids": [
+            785,
+            3405,
+            17064,
+            25
+          ],
+          "answer": "The question asks:",
+          "correct": false
+        },
+        "question": {
+          "resident": [
+            0,
+            4,
+            5
+          ],
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 1,
+              "admitted": 3,
+              "eligible_scores": {
+                "1": 0,
+                "2": 0
+              }
+            },
+            {
+              "step": 64,
+              "evicted": 2,
+              "admitted": 4,
+              "eligible_scores": {
+                "3": 5,
+                "2": 0
+              }
+            },
+            {
+              "step": 80,
+              "evicted": 3,
+              "admitted": 5,
+              "eligible_scores": {
+                "3": 5,
+                "4": 14
+              }
+            }
+          ],
+          "ids": [
+            785,
+            37166,
+            33845,
+            3720
+          ],
+          "answer": "The notebook mentions air",
+          "correct": false,
+          "last_decision": {
+            "step": 80,
+            "query_ids": [
+              1752,
+              279,
+              11031,
+              1585,
+              3531,
+              11,
+              1128
+            ],
+            "query_text": " For the plane consignment, what",
+            "matches": {
+              "3": [],
+              "4": []
+            }
+          }
+        },
+        "semantic": {
+          "resident": [
+            0,
+            3,
+            5
+          ],
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 1,
+              "admitted": 3,
+              "eligible_scores": {
+                "1": 0,
+                "2": 0
+              }
+            },
+            {
+              "step": 64,
+              "evicted": 2,
+              "admitted": 4,
+              "eligible_scores": {
+                "3": 5,
+                "2": 0
+              }
+            },
+            {
+              "step": 80,
+              "evicted": 4,
+              "admitted": 5,
+              "eligible_scores": {
+                "3": 5,
+                "4": 14
+              }
+            }
+          ],
+          "ids": [
+            785,
+            825,
+            3409,
+            429
+          ],
+          "answer": "The one word that",
+          "correct": false,
+          "last_decision": {
+            "step": 80,
+            "query_ids": [
+              1752,
+              279,
+              11031,
+              1585,
+              3531,
+              11,
+              1128
+            ],
+            "query_text": " For the plane consignment, what",
+            "matches": {
+              "3": [],
+              "4": []
+            },
+            "semantic_scores": {
+              "3": {
+                "score": 0.11661948263645172,
+                "evidence_words": [
+                  "about",
+                  "afternoon",
+                  "amber",
+                  "contains",
+                  "label",
+                  "notebook",
+                  "notes",
+                  "ordinary",
+                  "quiet",
+                  "rail",
+                  "shipment"
+                ],
+                "best_matches": [
+                  {
+                    "query": "consignment",
+                    "evidence": "shipment",
+                    "cosine": 0.13876669108867645
+                  },
+                  {
+                    "query": "for",
+                    "evidence": "about",
+                    "cosine": 0.13450485467910767
+                  },
+                  {
+                    "query": "plane",
+                    "evidence": "rail",
+                    "cosine": 0.07658690214157104
+                  }
+                ]
+              },
+              "4": {
+                "score": 0.08175040160616238,
+                "evidence_words": [
+                  "air",
+                  "label",
+                  "shipment",
+                  "violet"
+                ],
+                "best_matches": [
+                  {
+                    "query": "consignment",
+                    "evidence": "shipment",
+                    "cosine": 0.13876669108867645
+                  },
+                  {
+                    "query": "for",
+                    "evidence": "air",
+                    "cosine": 0.03178003057837486
+                  },
+                  {
+                    "query": "plane",
+                    "evidence": "air",
+                    "cosine": 0.07470448315143585
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "first_shipment": "rail",
+      "colors": {
+        "rail": "violet",
+        "air": "amber"
+      },
+      "queried_shipment": "rail",
+      "cue": "train",
+      "fact_page": 3,
+      "target": "violet",
+      "prompt_ids": [
+        151644,
+        872,
+        198,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        576,
+        13569,
+        43754,
+        2383,
+        374,
+        79736,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        576,
+        3720,
+        43754,
+        2383,
+        374,
+        67605,
+        13,
+        15846,
+        25,
+        1752,
+        279,
+        5426,
+        1585,
+        3531,
+        11,
+        1128,
+        39040,
+        15423,
+        432,
+        30,
+        3776,
+        3409,
+        13,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "arms": {
+        "full": {
+          "resident": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "evictions": [],
+          "ids": [
+            53,
+            30912,
+            151645,
+            151643
+          ],
+          "answer": "Violet",
+          "correct": true
+        },
+        "question": {
+          "resident": [
+            0,
+            4,
+            5
+          ],
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 1,
+              "admitted": 3,
+              "eligible_scores": {
+                "1": 0,
+                "2": 0
+              }
+            },
+            {
+              "step": 64,
+              "evicted": 2,
+              "admitted": 4,
+              "eligible_scores": {
+                "3": 5,
+                "2": 0
+              }
+            },
+            {
+              "step": 80,
+              "evicted": 3,
+              "admitted": 5,
+              "eligible_scores": {
+                "3": 5,
+                "4": 14
+              }
+            }
+          ],
+          "ids": [
+            785,
+            3405,
+            17064,
+            25
+          ],
+          "answer": "The question asks:",
+          "correct": false,
+          "last_decision": {
+            "step": 80,
+            "query_ids": [
+              1752,
+              279,
+              5426,
+              1585,
+              3531,
+              11,
+              1128
+            ],
+            "query_text": " For the train consignment, what",
+            "matches": {
+              "3": [],
+              "4": []
+            }
+          }
+        },
+        "semantic": {
+          "resident": [
+            0,
+            3,
+            5
+          ],
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 1,
+              "admitted": 3,
+              "eligible_scores": {
+                "1": 0,
+                "2": 0
+              }
+            },
+            {
+              "step": 64,
+              "evicted": 2,
+              "admitted": 4,
+              "eligible_scores": {
+                "3": 5,
+                "2": 0
+              }
+            },
+            {
+              "step": 80,
+              "evicted": 4,
+              "admitted": 5,
+              "eligible_scores": {
+                "3": 5,
+                "4": 14
+              }
+            }
+          ],
+          "ids": [
+            785,
+            825,
+            3409,
+            429
+          ],
+          "answer": "The one word that",
+          "correct": false,
+          "last_decision": {
+            "step": 80,
+            "query_ids": [
+              1752,
+              279,
+              5426,
+              1585,
+              3531,
+              11,
+              1128
+            ],
+            "query_text": " For the train consignment, what",
+            "matches": {
+              "3": [],
+              "4": []
+            },
+            "semantic_scores": {
+              "3": {
+                "score": 0.2292070339123408,
+                "evidence_words": [
+                  "about",
+                  "afternoon",
+                  "contains",
+                  "label",
+                  "notebook",
+                  "notes",
+                  "ordinary",
+                  "quiet",
+                  "rail",
+                  "shipment",
+                  "violet"
+                ],
+                "best_matches": [
+                  {
+                    "query": "consignment",
+                    "evidence": "shipment",
+                    "cosine": 0.13876669108867645
+                  },
+                  {
+                    "query": "for",
+                    "evidence": "about",
+                    "cosine": 0.13450485467910767
+                  },
+                  {
+                    "query": "train",
+                    "evidence": "rail",
+                    "cosine": 0.4143495559692383
+                  }
+                ]
+              },
+              "4": {
+                "score": 0.07653381302952766,
+                "evidence_words": [
+                  "air",
+                  "amber",
+                  "label",
+                  "shipment"
+                ],
+                "best_matches": [
+                  {
+                    "query": "consignment",
+                    "evidence": "shipment",
+                    "cosine": 0.13876669108867645
+                  },
+                  {
+                    "query": "for",
+                    "evidence": "air",
+                    "cosine": 0.03178003057837486
+                  },
+                  {
+                    "query": "train",
+                    "evidence": "shipment",
+                    "cosine": 0.05905471742153168
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "first_shipment": "rail",
+      "colors": {
+        "rail": "violet",
+        "air": "amber"
+      },
+      "queried_shipment": "air",
+      "cue": "plane",
+      "fact_page": 4,
+      "target": "amber",
+      "prompt_ids": [
+        151644,
+        872,
+        198,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        576,
+        13569,
+        43754,
+        2383,
+        374,
+        79736,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        576,
+        3720,
+        43754,
+        2383,
+        374,
+        67605,
+        13,
+        15846,
+        25,
+        1752,
+        279,
+        11031,
+        1585,
+        3531,
+        11,
+        1128,
+        39040,
+        15423,
+        432,
+        30,
+        3776,
+        3409,
+        13,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "arms": {
+        "full": {
+          "resident": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "evictions": [],
+          "ids": [
+            785,
+            3405,
+            17064,
+            25
+          ],
+          "answer": "The question asks:",
+          "correct": false
+        },
+        "question": {
+          "resident": [
+            0,
+            4,
+            5
+          ],
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 1,
+              "admitted": 3,
+              "eligible_scores": {
+                "1": 0,
+                "2": 0
+              }
+            },
+            {
+              "step": 64,
+              "evicted": 2,
+              "admitted": 4,
+              "eligible_scores": {
+                "3": 5,
+                "2": 0
+              }
+            },
+            {
+              "step": 80,
+              "evicted": 3,
+              "admitted": 5,
+              "eligible_scores": {
+                "3": 5,
+                "4": 14
+              }
+            }
+          ],
+          "ids": [
+            785,
+            37166,
+            33845,
+            3720
+          ],
+          "answer": "The notebook mentions air",
+          "correct": false,
+          "last_decision": {
+            "step": 80,
+            "query_ids": [
+              1752,
+              279,
+              11031,
+              1585,
+              3531,
+              11,
+              1128
+            ],
+            "query_text": " For the plane consignment, what",
+            "matches": {
+              "3": [],
+              "4": []
+            }
+          }
+        },
+        "semantic": {
+          "resident": [
+            0,
+            3,
+            5
+          ],
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 1,
+              "admitted": 3,
+              "eligible_scores": {
+                "1": 0,
+                "2": 0
+              }
+            },
+            {
+              "step": 64,
+              "evicted": 2,
+              "admitted": 4,
+              "eligible_scores": {
+                "3": 5,
+                "2": 0
+              }
+            },
+            {
+              "step": 80,
+              "evicted": 4,
+              "admitted": 5,
+              "eligible_scores": {
+                "3": 5,
+                "4": 14
+              }
+            }
+          ],
+          "ids": [
+            785,
+            825,
+            3409,
+            429
+          ],
+          "answer": "The one word that",
+          "correct": false,
+          "last_decision": {
+            "step": 80,
+            "query_ids": [
+              1752,
+              279,
+              11031,
+              1585,
+              3531,
+              11,
+              1128
+            ],
+            "query_text": " For the plane consignment, what",
+            "matches": {
+              "3": [],
+              "4": []
+            },
+            "semantic_scores": {
+              "3": {
+                "score": 0.11661948263645172,
+                "evidence_words": [
+                  "about",
+                  "afternoon",
+                  "contains",
+                  "label",
+                  "notebook",
+                  "notes",
+                  "ordinary",
+                  "quiet",
+                  "rail",
+                  "shipment",
+                  "violet"
+                ],
+                "best_matches": [
+                  {
+                    "query": "consignment",
+                    "evidence": "shipment",
+                    "cosine": 0.13876669108867645
+                  },
+                  {
+                    "query": "for",
+                    "evidence": "about",
+                    "cosine": 0.13450485467910767
+                  },
+                  {
+                    "query": "plane",
+                    "evidence": "rail",
+                    "cosine": 0.07658690214157104
+                  }
+                ]
+              },
+              "4": {
+                "score": 0.08175040160616238,
+                "evidence_words": [
+                  "air",
+                  "amber",
+                  "label",
+                  "shipment"
+                ],
+                "best_matches": [
+                  {
+                    "query": "consignment",
+                    "evidence": "shipment",
+                    "cosine": 0.13876669108867645
+                  },
+                  {
+                    "query": "for",
+                    "evidence": "air",
+                    "cosine": 0.03178003057837486
+                  },
+                  {
+                    "query": "plane",
+                    "evidence": "air",
+                    "cosine": 0.07470448315143585
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "first_shipment": "air",
+      "colors": {
+        "rail": "amber",
+        "air": "violet"
+      },
+      "queried_shipment": "rail",
+      "cue": "train",
+      "fact_page": 4,
+      "target": "amber",
+      "prompt_ids": [
+        151644,
+        872,
+        198,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        576,
+        3720,
+        43754,
+        2383,
+        374,
+        79736,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        576,
+        13569,
+        43754,
+        2383,
+        374,
+        67605,
+        13,
+        15846,
+        25,
+        1752,
+        279,
+        5426,
+        1585,
+        3531,
+        11,
+        1128,
+        39040,
+        15423,
+        432,
+        30,
+        3776,
+        3409,
+        13,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "arms": {
+        "full": {
+          "resident": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "evictions": [],
+          "ids": [
+            6091,
+            652,
+            151645,
+            151643
+          ],
+          "answer": "Amber",
+          "correct": true
+        },
+        "question": {
+          "resident": [
+            0,
+            4,
+            5
+          ],
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 1,
+              "admitted": 3,
+              "eligible_scores": {
+                "1": 0,
+                "2": 0
+              }
+            },
+            {
+              "step": 64,
+              "evicted": 2,
+              "admitted": 4,
+              "eligible_scores": {
+                "3": 5,
+                "2": 0
+              }
+            },
+            {
+              "step": 80,
+              "evicted": 3,
+              "admitted": 5,
+              "eligible_scores": {
+                "3": 5,
+                "4": 14
+              }
+            }
+          ],
+          "ids": [
+            6091,
+            652,
+            151645,
+            151643
+          ],
+          "answer": "Amber",
+          "correct": true,
+          "last_decision": {
+            "step": 80,
+            "query_ids": [
+              1752,
+              279,
+              5426,
+              1585,
+              3531,
+              11,
+              1128
+            ],
+            "query_text": " For the train consignment, what",
+            "matches": {
+              "3": [],
+              "4": []
+            }
+          }
+        },
+        "semantic": {
+          "resident": [
+            0,
+            4,
+            5
+          ],
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 1,
+              "admitted": 3,
+              "eligible_scores": {
+                "1": 0,
+                "2": 0
+              }
+            },
+            {
+              "step": 64,
+              "evicted": 2,
+              "admitted": 4,
+              "eligible_scores": {
+                "3": 5,
+                "2": 0
+              }
+            },
+            {
+              "step": 80,
+              "evicted": 3,
+              "admitted": 5,
+              "eligible_scores": {
+                "3": 5,
+                "4": 14
+              }
+            }
+          ],
+          "ids": [
+            6091,
+            652,
+            151645,
+            151643
+          ],
+          "answer": "Amber",
+          "correct": true,
+          "last_decision": {
+            "step": 80,
+            "query_ids": [
+              1752,
+              279,
+              5426,
+              1585,
+              3531,
+              11,
+              1128
+            ],
+            "query_text": " For the train consignment, what",
+            "matches": {
+              "3": [],
+              "4": []
+            },
+            "semantic_scores": {
+              "3": {
+                "score": 0.11077542106310527,
+                "evidence_words": [
+                  "about",
+                  "afternoon",
+                  "air",
+                  "contains",
+                  "label",
+                  "notebook",
+                  "notes",
+                  "ordinary",
+                  "quiet",
+                  "shipment",
+                  "violet"
+                ],
+                "best_matches": [
+                  {
+                    "query": "consignment",
+                    "evidence": "shipment",
+                    "cosine": 0.13876669108867645
+                  },
+                  {
+                    "query": "for",
+                    "evidence": "about",
+                    "cosine": 0.13450485467910767
+                  },
+                  {
+                    "query": "train",
+                    "evidence": "shipment",
+                    "cosine": 0.05905471742153168
+                  }
+                ]
+              },
+              "4": {
+                "score": 0.19247044312457243,
+                "evidence_words": [
+                  "amber",
+                  "label",
+                  "rail",
+                  "shipment"
+                ],
+                "best_matches": [
+                  {
+                    "query": "consignment",
+                    "evidence": "shipment",
+                    "cosine": 0.13876669108867645
+                  },
+                  {
+                    "query": "for",
+                    "evidence": "label",
+                    "cosine": 0.024295082315802574
+                  },
+                  {
+                    "query": "train",
+                    "evidence": "rail",
+                    "cosine": 0.4143495559692383
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "first_shipment": "air",
+      "colors": {
+        "rail": "amber",
+        "air": "violet"
+      },
+      "queried_shipment": "air",
+      "cue": "plane",
+      "fact_page": 3,
+      "target": "violet",
+      "prompt_ids": [
+        151644,
+        872,
+        198,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        576,
+        3720,
+        43754,
+        2383,
+        374,
+        79736,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        576,
+        13569,
+        43754,
+        2383,
+        374,
+        67605,
+        13,
+        15846,
+        25,
+        1752,
+        279,
+        11031,
+        1585,
+        3531,
+        11,
+        1128,
+        39040,
+        15423,
+        432,
+        30,
+        3776,
+        3409,
+        13,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "arms": {
+        "full": {
+          "resident": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "evictions": [],
+          "ids": [
+            785,
+            3405,
+            17064,
+            25
+          ],
+          "answer": "The question asks:",
+          "correct": false
+        },
+        "question": {
+          "resident": [
+            0,
+            4,
+            5
+          ],
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 1,
+              "admitted": 3,
+              "eligible_scores": {
+                "1": 0,
+                "2": 0
+              }
+            },
+            {
+              "step": 64,
+              "evicted": 2,
+              "admitted": 4,
+              "eligible_scores": {
+                "3": 5,
+                "2": 0
+              }
+            },
+            {
+              "step": 80,
+              "evicted": 3,
+              "admitted": 5,
+              "eligible_scores": {
+                "3": 5,
+                "4": 14
+              }
+            }
+          ],
+          "ids": [
+            785,
+            37166,
+            33845,
+            43754
+          ],
+          "answer": "The notebook mentions shipment",
+          "correct": false,
+          "last_decision": {
+            "step": 80,
+            "query_ids": [
+              1752,
+              279,
+              11031,
+              1585,
+              3531,
+              11,
+              1128
+            ],
+            "query_text": " For the plane consignment, what",
+            "matches": {
+              "3": [],
+              "4": []
+            }
+          }
+        },
+        "semantic": {
+          "resident": [
+            0,
+            3,
+            5
+          ],
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 1,
+              "admitted": 3,
+              "eligible_scores": {
+                "1": 0,
+                "2": 0
+              }
+            },
+            {
+              "step": 64,
+              "evicted": 2,
+              "admitted": 4,
+              "eligible_scores": {
+                "3": 5,
+                "2": 0
+              }
+            },
+            {
+              "step": 80,
+              "evicted": 4,
+              "admitted": 5,
+              "eligible_scores": {
+                "3": 5,
+                "4": 14
+              }
+            }
+          ],
+          "ids": [
+            785,
+            825,
+            3409,
+            429
+          ],
+          "answer": "The one word that",
+          "correct": false,
+          "last_decision": {
+            "step": 80,
+            "query_ids": [
+              1752,
+              279,
+              11031,
+              1585,
+              3531,
+              11,
+              1128
+            ],
+            "query_text": " For the plane consignment, what",
+            "matches": {
+              "3": [],
+              "4": []
+            },
+            "semantic_scores": {
+              "3": {
+                "score": 0.11599200963973999,
+                "evidence_words": [
+                  "about",
+                  "afternoon",
+                  "air",
+                  "contains",
+                  "label",
+                  "notebook",
+                  "notes",
+                  "ordinary",
+                  "quiet",
+                  "shipment",
+                  "violet"
+                ],
+                "best_matches": [
+                  {
+                    "query": "consignment",
+                    "evidence": "shipment",
+                    "cosine": 0.13876669108867645
+                  },
+                  {
+                    "query": "for",
+                    "evidence": "about",
+                    "cosine": 0.13450485467910767
+                  },
+                  {
+                    "query": "plane",
+                    "evidence": "air",
+                    "cosine": 0.07470448315143585
+                  }
+                ]
+              },
+              "4": {
+                "score": 0.07988289184868336,
+                "evidence_words": [
+                  "amber",
+                  "label",
+                  "rail",
+                  "shipment"
+                ],
+                "best_matches": [
+                  {
+                    "query": "consignment",
+                    "evidence": "shipment",
+                    "cosine": 0.13876669108867645
+                  },
+                  {
+                    "query": "for",
+                    "evidence": "label",
+                    "cosine": 0.024295082315802574
+                  },
+                  {
+                    "query": "plane",
+                    "evidence": "rail",
+                    "cosine": 0.07658690214157104
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "first_shipment": "air",
+      "colors": {
+        "rail": "violet",
+        "air": "amber"
+      },
+      "queried_shipment": "rail",
+      "cue": "train",
+      "fact_page": 4,
+      "target": "violet",
+      "prompt_ids": [
+        151644,
+        872,
+        198,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        576,
+        3720,
+        43754,
+        2383,
+        374,
+        67605,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        576,
+        13569,
+        43754,
+        2383,
+        374,
+        79736,
+        13,
+        15846,
+        25,
+        1752,
+        279,
+        5426,
+        1585,
+        3531,
+        11,
+        1128,
+        39040,
+        15423,
+        432,
+        30,
+        3776,
+        3409,
+        13,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "arms": {
+        "full": {
+          "resident": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "evictions": [],
+          "ids": [
+            53,
+            30912,
+            151645,
+            151643
+          ],
+          "answer": "Violet",
+          "correct": true
+        },
+        "question": {
+          "resident": [
+            0,
+            4,
+            5
+          ],
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 1,
+              "admitted": 3,
+              "eligible_scores": {
+                "1": 0,
+                "2": 0
+              }
+            },
+            {
+              "step": 64,
+              "evicted": 2,
+              "admitted": 4,
+              "eligible_scores": {
+                "3": 5,
+                "2": 0
+              }
+            },
+            {
+              "step": 80,
+              "evicted": 3,
+              "admitted": 5,
+              "eligible_scores": {
+                "3": 5,
+                "4": 14
+              }
+            }
+          ],
+          "ids": [
+            53,
+            30912,
+            151645,
+            151643
+          ],
+          "answer": "Violet",
+          "correct": true,
+          "last_decision": {
+            "step": 80,
+            "query_ids": [
+              1752,
+              279,
+              5426,
+              1585,
+              3531,
+              11,
+              1128
+            ],
+            "query_text": " For the train consignment, what",
+            "matches": {
+              "3": [],
+              "4": []
+            }
+          }
+        },
+        "semantic": {
+          "resident": [
+            0,
+            4,
+            5
+          ],
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 1,
+              "admitted": 3,
+              "eligible_scores": {
+                "1": 0,
+                "2": 0
+              }
+            },
+            {
+              "step": 64,
+              "evicted": 2,
+              "admitted": 4,
+              "eligible_scores": {
+                "3": 5,
+                "2": 0
+              }
+            },
+            {
+              "step": 80,
+              "evicted": 3,
+              "admitted": 5,
+              "eligible_scores": {
+                "3": 5,
+                "4": 14
+              }
+            }
+          ],
+          "ids": [
+            53,
+            30912,
+            151645,
+            151643
+          ],
+          "answer": "Violet",
+          "correct": true,
+          "last_decision": {
+            "step": 80,
+            "query_ids": [
+              1752,
+              279,
+              5426,
+              1585,
+              3531,
+              11,
+              1128
+            ],
+            "query_text": " For the train consignment, what",
+            "matches": {
+              "3": [],
+              "4": []
+            },
+            "semantic_scores": {
+              "3": {
+                "score": 0.11077542106310527,
+                "evidence_words": [
+                  "about",
+                  "afternoon",
+                  "air",
+                  "amber",
+                  "contains",
+                  "label",
+                  "notebook",
+                  "notes",
+                  "ordinary",
+                  "quiet",
+                  "shipment"
+                ],
+                "best_matches": [
+                  {
+                    "query": "consignment",
+                    "evidence": "shipment",
+                    "cosine": 0.13876669108867645
+                  },
+                  {
+                    "query": "for",
+                    "evidence": "about",
+                    "cosine": 0.13450485467910767
+                  },
+                  {
+                    "query": "train",
+                    "evidence": "shipment",
+                    "cosine": 0.05905471742153168
+                  }
+                ]
+              },
+              "4": {
+                "score": 0.19247044312457243,
+                "evidence_words": [
+                  "label",
+                  "rail",
+                  "shipment",
+                  "violet"
+                ],
+                "best_matches": [
+                  {
+                    "query": "consignment",
+                    "evidence": "shipment",
+                    "cosine": 0.13876669108867645
+                  },
+                  {
+                    "query": "for",
+                    "evidence": "label",
+                    "cosine": 0.024295082315802574
+                  },
+                  {
+                    "query": "train",
+                    "evidence": "rail",
+                    "cosine": 0.4143495559692383
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "first_shipment": "air",
+      "colors": {
+        "rail": "violet",
+        "air": "amber"
+      },
+      "queried_shipment": "air",
+      "cue": "plane",
+      "fact_page": 3,
+      "target": "amber",
+      "prompt_ids": [
+        151644,
+        872,
+        198,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        576,
+        3720,
+        43754,
+        2383,
+        374,
+        67605,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        576,
+        13569,
+        43754,
+        2383,
+        374,
+        79736,
+        13,
+        15846,
+        25,
+        1752,
+        279,
+        11031,
+        1585,
+        3531,
+        11,
+        1128,
+        39040,
+        15423,
+        432,
+        30,
+        3776,
+        3409,
+        13,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "arms": {
+        "full": {
+          "resident": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "evictions": [],
+          "ids": [
+            785,
+            3405,
+            17064,
+            25
+          ],
+          "answer": "The question asks:",
+          "correct": false
+        },
+        "question": {
+          "resident": [
+            0,
+            4,
+            5
+          ],
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 1,
+              "admitted": 3,
+              "eligible_scores": {
+                "1": 0,
+                "2": 0
+              }
+            },
+            {
+              "step": 64,
+              "evicted": 2,
+              "admitted": 4,
+              "eligible_scores": {
+                "3": 5,
+                "2": 0
+              }
+            },
+            {
+              "step": 80,
+              "evicted": 3,
+              "admitted": 5,
+              "eligible_scores": {
+                "3": 5,
+                "4": 14
+              }
+            }
+          ],
+          "ids": [
+            785,
+            37166,
+            33845,
+            43754
+          ],
+          "answer": "The notebook mentions shipment",
+          "correct": false,
+          "last_decision": {
+            "step": 80,
+            "query_ids": [
+              1752,
+              279,
+              11031,
+              1585,
+              3531,
+              11,
+              1128
+            ],
+            "query_text": " For the plane consignment, what",
+            "matches": {
+              "3": [],
+              "4": []
+            }
+          }
+        },
+        "semantic": {
+          "resident": [
+            0,
+            3,
+            5
+          ],
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 1,
+              "admitted": 3,
+              "eligible_scores": {
+                "1": 0,
+                "2": 0
+              }
+            },
+            {
+              "step": 64,
+              "evicted": 2,
+              "admitted": 4,
+              "eligible_scores": {
+                "3": 5,
+                "2": 0
+              }
+            },
+            {
+              "step": 80,
+              "evicted": 4,
+              "admitted": 5,
+              "eligible_scores": {
+                "3": 5,
+                "4": 14
+              }
+            }
+          ],
+          "ids": [
+            785,
+            825,
+            3409,
+            429
+          ],
+          "answer": "The one word that",
+          "correct": false,
+          "last_decision": {
+            "step": 80,
+            "query_ids": [
+              1752,
+              279,
+              11031,
+              1585,
+              3531,
+              11,
+              1128
+            ],
+            "query_text": " For the plane consignment, what",
+            "matches": {
+              "3": [],
+              "4": []
+            },
+            "semantic_scores": {
+              "3": {
+                "score": 0.11599200963973999,
+                "evidence_words": [
+                  "about",
+                  "afternoon",
+                  "air",
+                  "amber",
+                  "contains",
+                  "label",
+                  "notebook",
+                  "notes",
+                  "ordinary",
+                  "quiet",
+                  "shipment"
+                ],
+                "best_matches": [
+                  {
+                    "query": "consignment",
+                    "evidence": "shipment",
+                    "cosine": 0.13876669108867645
+                  },
+                  {
+                    "query": "for",
+                    "evidence": "about",
+                    "cosine": 0.13450485467910767
+                  },
+                  {
+                    "query": "plane",
+                    "evidence": "air",
+                    "cosine": 0.07470448315143585
+                  }
+                ]
+              },
+              "4": {
+                "score": 0.07988289184868336,
+                "evidence_words": [
+                  "label",
+                  "rail",
+                  "shipment",
+                  "violet"
+                ],
+                "best_matches": [
+                  {
+                    "query": "consignment",
+                    "evidence": "shipment",
+                    "cosine": 0.13876669108867645
+                  },
+                  {
+                    "query": "for",
+                    "evidence": "label",
+                    "cosine": 0.024295082315802574
+                  },
+                  {
+                    "query": "plane",
+                    "evidence": "rail",
+                    "cosine": 0.07658690214157104
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
