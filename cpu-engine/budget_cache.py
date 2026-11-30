@@ -6,8 +6,10 @@ class BudgetCache:
     page_size = 16
 
     def __init__(self, cfg, capacity, slots, policy, events=None):
-        if policy not in ("full", "recent", "past") or slots < 1:
+        if policy not in ("full", "recent", "past", "pinned_recent") or slots < 1:
             raise ValueError("Invalid cache configuration")
+        if policy == "pinned_recent" and slots < 2:
+            raise ValueError("Pinning the opening page requires two slots")
         self.capacity = capacity
         self.policy = policy
         self.events = events
@@ -29,7 +31,9 @@ class BudgetCache:
             else:
                 if self.policy == "full":
                     raise ValueError("Full cache exhausted")
-                self.slot = min(range(len(self.page_ids)), key=lambda i: (
+                eligible = [i for i in range(len(self.page_ids))
+                            if self.policy != "pinned_recent" or int(self.page_ids[i]) != 0]
+                self.slot = min(eligible, key=lambda i: (
                     float(self.scores[i]) if self.policy == "past" else 0, int(self.page_ids[i])))
                 if self.events is not None:
                     self.events.append(dict(step=start, evicted=int(self.page_ids[self.slot]), admitted=page))

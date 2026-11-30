@@ -1,4 +1,5 @@
 """Run from m3 with the M3 fixture, compiled AVX2 kernel and pinned tokenizer."""
+import argparse
 import hashlib
 import json
 import re
@@ -14,9 +15,9 @@ from budget_cache import BudgetCache
 from decoder import KVCache, forward
 
 
-def prompt(tok, early):
+def prompt(tok, early, target):
     before = "<|im_start|>user\n"
-    fact = "The secret color is " + ("blue" if early else "green") + ". "
+    fact = "The secret color is " + target + ". "
     after = "What is the secret color? Answer with only the color.<|im_end|>\n<|im_start|>assistant\n"
     encode = lambda text: tok.encode(text, add_special_tokens=False)
     left = encode(before + (fact if early else ""))
@@ -27,6 +28,9 @@ def prompt(tok, early):
 
 @torch.inference_mode()
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--crossed", action="store_true", help="Run the four-case protected-page quality experiment")
+    crossed = parser.parse_args().crossed
     torch.set_num_threads(4)
     cfg = Qwen3Config.from_pretrained("model")
     tok = AutoTokenizer.from_pretrained("model")
@@ -39,10 +43,12 @@ def main():
         digest = hashlib.file_digest(f, "sha256").hexdigest()
     assert digest == "07a1d4350ded5161233cde7ddd08b0868692e5a3626e4bf9c5529ce6780d297e"
     report = dict(gguf_sha256=digest, cases=[])
-    for early in (True, False):
-        ids = prompt(tok, early)
+    cases = [(True, "blue"), (False, "green")]
+    if crossed:
+        cases += [(True, "green"), (False, "blue")]
+    for early, target in cases:
+        ids = prompt(tok, early, target)
         assert len(ids) == 92
-        target = "blue" if early else "green"
         row = dict(position="early" if early else "recent", target=target, prompt_ids=ids.tolist(),
                    diagnostics={}, trials=[])
         report["cases"].append(row)
@@ -69,6 +75,8 @@ def main():
                 assert tokens[0] == int(ref.argmax())
             else:
                 assert len(events) == 3
+                if policy == "pinned_recent":
+                    assert [e["evicted"] for e in events] == [1, 2, 3]
             decoded = tok.decode(tokens, skip_special_tokens=True)
             words = re.findall(r"[a-z]+", decoded.lower())
             return dict(ids=tokens, text=decoded, correct=bool(words and words[0]==target),
@@ -76,12 +84,14 @@ def main():
                         resident_bytes=cache.data.nbytes, table_score_bytes=cache.page_ids.nbytes+cache.scores.nbytes,
                         peak_layer_gather_bytes=cache.gather_peak)
         policies = ["full", "recent", "past"]
+        if crossed:
+            policies.append("pinned_recent")
         for policy in policies:
             row["diagnostics"][policy] = run(policy, True)
-        for repeat in range(3):
+        for repeat in range(0 if crossed else 3):
             for policy in policies[repeat:]+policies[:repeat]:
                 row["trials"].append(run(policy, False))
-        Path("pressure.json").write_text(json.dumps(report))
+        Path("crossed.json" if crossed else "pressure.json").write_text(json.dumps(report))
         print("Completed", row["position"], flush=True)
 
 
