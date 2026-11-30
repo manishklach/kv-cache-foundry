@@ -33,6 +33,18 @@ class BudgetCacheTest(unittest.TestCase):
                 self.assertIn(0, resident)
             self.assertEqual(sorted(resident), [0, fact, 5])
 
+    def test_novelty_uses_only_prior_tokens_at_eviction(self):
+        cfg = SimpleNamespace(num_hidden_layers=1, num_key_value_heads=1, head_dim=2)
+        cache = BudgetCache(cfg, 80, 3, "pinned_novelty", [])
+        for page, token in enumerate([7, 7, 8, 9, 7]):
+            start = page * 16
+            cache.prepare(start, start + 16)
+            if page == 3:
+                self.assertEqual(cache.events[-1]["eligible_scores"], {1: 0, 2: 16})
+            cache.record_novelty(start, torch.full((16,), token))
+        self.assertEqual([e["evicted"] for e in cache.events], [1, 2])
+        self.assertEqual(cache.opening_ids, {7})
+
     def test_reused_slots_preserve_logical_order(self):
         cfg = SimpleNamespace(num_hidden_layers=1, num_key_value_heads=1, head_dim=2)
         for policy, victim in (("recent", 0), ("past", 1), ("pinned_recent", 1)):

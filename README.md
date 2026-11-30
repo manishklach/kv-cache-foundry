@@ -18,6 +18,8 @@ In the post-release middle-page test, full cache answered 6/6. Both half-budget 
 
 In the [middle-page budget sweep](docs/EXPERIMENT.md#middle-page-budget-sweep-and-known-fact-diagnostic), both policies first reached 6/6 at five slots. Explicitly retaining the known fact page recovered 6/6 at the original three-slot budget.
 
+A [three-slot token-novelty test](docs/EXPERIMENT.md#selecting-a-middle-page-from-observed-token-novelty) initially kept the fact over filler on the original prompts, then evicted it when the question page scored higher. Final fact retention was 0/12 across original and distractor cases.
+
 ## Unified cost model prototype
 
 The first CPU-only pieces of the proposed unified decision engine are in [`foundry/`](foundry/README.md). The C11 model provides per-GPU, per-prefix EWMA estimates and a conservative reload-versus-recompute scorer; a separate synthetic replay compares true LRU, an explicitly privileged oracle reuse-rank comparator, and slack-priced admission with LRU eviction. These are not calibrated end-to-end, are not integrated into vLLM, and do not establish a serving speedup. The replay uses synthetic reuse hints and modeled latency costs; historical trace ingestion and uncertainty estimates remain next. New Foundry decision logic and tooling are C11; historical experiments remain in their original languages. The request-327 anomaly is grounded against archived traces and has isolated L4 and controlled-pair H100 probes; see [`docs/327-probe-plan.md`](docs/327-probe-plan.md).
