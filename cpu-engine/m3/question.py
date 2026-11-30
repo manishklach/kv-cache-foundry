@@ -1,0 +1,123 @@
+"""Causal, marked-question diagnostic. Run from m3 after preparing the M3 fixture."""
+import hashlib
+import json
+import re
+from pathlib import Path
+
+import gguf
+import torch
+from transformers import AutoTokenizer, Qwen3Config
+
+from benchmark import Matrix, load_kernel
+from budget_cache import BudgetCache
+from decoder import forward
+
+STOP = set("the a an to on in of is was were with and what which give just".split())
+QUESTIONS = {"shared": "Which shade appears on the parcel label?",
+             "paraphrase": "What hue was assigned to the shipment?"}
+
+
+class QuestionCache(BudgetCache):
+    def __init__(self, cfg, tok):
+        super().__init__(cfg, 96, 3, "pinned_novelty", [])
+        self.tok = tok
+        self.marker = tok.encode(" Question:", add_special_tokens=False)
+        self.tail = []
+        self.query = []
+        self.started = False
+        self.context = {}
+        self.final = {}
+
+    def words(self, ids):
+        return set(re.findall("[a-z]+", self.tok.decode(ids).lower())) - STOP
+
+    def overlap(self, slot):
+        page = int(self.page_ids[slot])
+        return self.words(self.query) & self.words(self.context.get(page, []))
+
+    def eviction_score(self, slot):
+        return len(self.overlap(slot)), super().eviction_score(slot)
+
+    def prepare(self, start, end):
+        before = len(self.events)
+        if self.started and start % 16 == 0:
+            self.final = dict(step=start, query_ids=list(self.query), query_text=self.tok.decode(self.query),
+                              matches={int(p): sorted(self.overlap(i)) for i,p in enumerate(self.page_ids) if p > 0})
+        positions = super().prepare(start, end)
+        if len(self.events) > before:
+            del self.context[self.events[-1]["evicted"]]
+        return positions
+
+    def record_novelty(self, start, ids):
+        super().record_novelty(start, ids)
+        page = self.context.setdefault(start // 16, [])
+        for token in ids.tolist():
+            if self.started:
+                self.query.append(token)
+                self.query = self.query[-16:]
+                continue
+            self.tail = (self.tail + [token])[-len(self.marker):]
+            page.append(token)
+            if self.tail == self.marker:
+                self.started = True
+                # Experiment places the complete public delimiter within one page.
+                del page[-len(self.marker):]
+
+
+def make_prompt(tok, page, color, question):
+    enc = lambda s: tok.encode(s, add_special_tokens=False)
+    header = enc("<|im_start|>user\n")
+    filler = enc(" The notebook contains ordinary notes about a quiet afternoon.") * 20
+    fact = enc(" The parcel label lists " + color + ".")
+    ending = enc(" Question: " + question + " Give just the answer in one word only.<|im_end|>\n<|im_start|>assistant\n")
+    ids = header + filler[:16*page-len(header)] + fact
+    ids += filler[:92-len(ending)-len(ids)] + ending
+    assert len(ids) == 92 and len(fact) <= 16 and 64 <= 92-len(ending) < 78
+    return torch.tensor(ids)
+
+
+@torch.inference_mode()
+def main():
+    torch.set_num_threads(4)
+    with open("m3.gguf", "rb") as f:
+        digest = hashlib.file_digest(f, "sha256").hexdigest()
+    assert digest == "07a1d4350ded5161233cde7ddd08b0868692e5a3626e4bf9c5529ce6780d297e"
+    cfg = Qwen3Config.from_pretrained("model")
+    tok = AutoTokenizer.from_pretrained("model")
+    reader = gguf.GGUFReader("m3.gguf")
+    weights = {t.name: Matrix(t) if t.tensor_type == gguf.GGMLQuantizationType.Q4_0
+               else torch.from_numpy(t.data.copy()) for t in reader.tensors}
+    weights["lm_head.weight"] = weights["model.embed_tokens.weight"]
+    linear = load_kernel("avx2.so")
+    rows = []
+    for page in (2, 3):
+        for color in ("amber", "violet"):
+            for wording, question in QUESTIONS.items():
+                ids = make_prompt(tok, page, color, question)
+                row = dict(fact_page=page, target=color, wording=wording, prompt_ids=ids.tolist(), arms={})
+                for arm in ("full", "novelty", "question"):
+                    cache = (QuestionCache(cfg, tok) if arm == "question" else
+                             BudgetCache(cfg, 96, 6 if arm=="full" else 3,
+                                         "full" if arm=="full" else "pinned_novelty", []))
+                    for chunk in ids.split(16):
+                        logits = forward(chunk, weights, cfg, cache, linear)
+                    resident = sorted(cache.page_ids.tolist())
+                    output = [int(logits.argmax())]
+                    for _ in range(3):
+                        logits = forward(torch.tensor(output[-1:]), weights, cfg, cache, linear)
+                        output.append(int(logits.argmax()))
+                    answer = tok.decode(output, skip_special_tokens=True)
+                    words = re.findall("[a-z]+", answer.lower())
+                    detail = dict(resident=resident, evictions=cache.events, ids=output,
+                                  answer=answer, correct=bool(words and words[0] == color))
+                    if arm=="question":
+                        assert cache.final["step"] == 80 and cache.final["query_ids"]
+                        detail["last_decision"] = cache.final
+                    row["arms"][arm] = detail
+                rows.append(row)
+                print("Completed", page,color,wording,flush=True)
+    Path("question.json").write_text(json.dumps(dict(gguf_sha256=digest,cases=rows)))
+
+
+if __name__ == "__main__":
+    main()

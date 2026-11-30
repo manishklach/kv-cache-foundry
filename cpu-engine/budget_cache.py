@@ -28,6 +28,9 @@ class BudgetCache:
         self.scores = torch.zeros(slots, dtype=torch.float64)
         self.gather_peak = 0
 
+    def eviction_score(self, slot):
+        return float(self.scores[slot]) if self.uses_history or self.policy == "pinned_novelty" else 0
+
     def prepare(self, start, end):
         page = start // self.page_size
         if page != (end - 1) // self.page_size:
@@ -42,7 +45,7 @@ class BudgetCache:
                 eligible = [i for i in range(len(self.page_ids))
                             if int(self.page_ids[i]) not in self.protected]
                 self.slot = min(eligible, key=lambda i: (
-                    float(self.scores[i]) if self.uses_history or self.policy == "pinned_novelty" else 0, int(self.page_ids[i])))
+                    self.eviction_score(i), int(self.page_ids[i])))
                 if self.events is not None:
                     event = dict(step=start, evicted=int(self.page_ids[self.slot]), admitted=page)
                     if self.policy == "pinned_novelty":
