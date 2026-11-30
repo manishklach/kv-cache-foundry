@@ -1,6 +1,16 @@
 # KV Cache Foundry
 
-KV Cache Foundry develops and tests inference performance ideas. It includes live vLLM allocator changes, C experiments on Runpod H100, H200, and AMD MI350X GPUs, a C-style CUDA top-two margin kernel, and a C/C++ llama.cpp prototype that adjusts KV transfers in response to decode latency.
+KV Cache Foundry studies how an inference engine spends time and memory during token generation. The CPU decoder follows Qwen from a reference logit check through incremental KV caching and a quantized C kernel. The GPU experiments cover live vLLM admission and eviction, decode-aware llama.cpp transfers, and C/CUDA benchmarks on NVIDIA and AMD hardware.
+
+## CPU decoder on EC2
+
+| Question | Finding on a four-vCPU Sydney i4i.xlarge |
+| --- | --- |
+| Does the decoder compute the right next token? | Qwen3-0.6B matched all 151,936 reference logits within tolerance on the fixed prompt. |
+| What does a KV cache save? | Keeping prior keys and values reduced median subsequent-token time from 184.4 to 85.3 ms. First-token time stayed near 141 ms. |
+| Which operation should be optimized first? | Packed Q4_0 matrix-vector products took 98.1% of a profiled Qwen3-4B decode step. An AVX2/FMA kernel increased median throughput from 0.89 to 4.27 tokens/s on the same quantized weights. |
+
+Both timing experiments used batch one and a five-token prompt. The 0.6B comparison timed seven subsequent tokens per trial and the 4B comparison timed three. Both used three warmed trials per implementation. The next CPU experiment checks paged-cache correctness, then measures what happens to answer quality and decode time under a fixed memory cap. [Run the decoder](cpu-engine/README.md) · [Measurements](docs/EXPERIMENT.md) · [M4 experiment plan](docs/cpu-cache-pressure.md)
 
 ## Unified cost model prototype
 

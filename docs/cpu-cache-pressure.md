@@ -1,0 +1,9 @@
+# M4 — KV cache under memory pressure
+
+M1–M3 established a correct contiguous cache and measured short-context CPU decode. M4 asks how much memory a paged decoder can save before eviction changes its answers. Keep the pinned Qwen3-4B-Instruct-2507 Q4_0 model, FP32 KV, optimized kernel, batch size and thread count fixed. [M1–M3 measurements](EXPERIMENT.md)
+
+1. **Implement 16-token pages and verify full-cache parity.** Compare paged and contiguous logits on identical token prefixes before, at and after a page boundary. Include a partially filled final page and a request reset. Reuse the M3 tolerances and require the same greedy IDs. Save maximum errors and peak allocated bytes.
+2. **Force eviction at a 50% KV budget.** Compare a full-cache control, a recent-token window and eviction by decayed past attention. Freeze the prompt IDs, budget definition, score decay, protected blocks and tie handling before comparison. Give both constrained policies the same cap and access to the same historical information. Log each eviction and its resident bytes. If a workload never evicts, increase its context before comparing policies.
+3. **Measure the trade-off.** Include prompts that require retrieving an early fact and prompts answerable from recent text. Use identical prefixes for logit comparisons and independent greedy continuations for answer scoring. Record correct answers and totals, peak cache bytes including page metadata, first-token time and subsequent-token time. Time warmed trials with diagnostic logging disabled. Account separately for attention statistics collected by the past-attention policy.
+
+M4 is complete when paged parity passes, both constrained policies demonstrably evict, and the report explains how quality, memory and timing changed at the same cap. A recent-token policy winning is a valid result. The optional predictor and NVMe studies follow this milestone.
