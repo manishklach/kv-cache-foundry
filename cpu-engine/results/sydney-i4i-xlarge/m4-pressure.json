@@ -1,0 +1,453 @@
+{
+  "gguf_sha256": "07a1d4350ded5161233cde7ddd08b0868692e5a3626e4bf9c5529ce6780d297e",
+  "cases": [
+    {
+      "position": "early",
+      "target": "blue",
+      "prompt_ids": [
+        151644,
+        872,
+        198,
+        785,
+        6234,
+        1894,
+        374,
+        6303,
+        13,
+        220,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        3838,
+        374,
+        279,
+        6234,
+        1894,
+        30,
+        21806,
+        448,
+        1172,
+        279,
+        1894,
+        13,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "diagnostics": {
+        "full": {
+          "ids": [
+            12203,
+            151645,
+            198,
+            151643
+          ],
+          "text": "blue\n",
+          "correct": true,
+          "max_prompt_logit_error": 0.0,
+          "evictions": [],
+          "resident_bytes": 28311552,
+          "table_score_bytes": 96,
+          "peak_layer_gather_bytes": 778240
+        },
+        "recent": {
+          "ids": [
+            785,
+            6234,
+            1894,
+            374
+          ],
+          "text": "The secret color is",
+          "correct": false,
+          "max_prompt_logit_error": 36.03010559082031,
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 0,
+              "admitted": 3
+            },
+            {
+              "step": 64,
+              "evicted": 1,
+              "admitted": 4
+            },
+            {
+              "step": 80,
+              "evicted": 2,
+              "admitted": 5
+            }
+          ],
+          "resident_bytes": 14155776,
+          "table_score_bytes": 48,
+          "peak_layer_gather_bytes": 393216
+        },
+        "past": {
+          "ids": [
+            12203,
+            151645,
+            198,
+            151643
+          ],
+          "text": "blue\n",
+          "correct": true,
+          "max_prompt_logit_error": 5.814210891723633,
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 2,
+              "admitted": 3
+            },
+            {
+              "step": 64,
+              "evicted": 3,
+              "admitted": 4
+            },
+            {
+              "step": 80,
+              "evicted": 4,
+              "admitted": 5
+            }
+          ],
+          "resident_bytes": 14155776,
+          "table_score_bytes": 48,
+          "peak_layer_gather_bytes": 393216
+        }
+      },
+      "trials": [
+        {
+          "policy": "full",
+          "ttft_ms": 14754.009780999979,
+          "tpot_ms": 243.40070966667327
+        },
+        {
+          "policy": "recent",
+          "ttft_ms": 14742.077146000043,
+          "tpot_ms": 235.9982606666525
+        },
+        {
+          "policy": "past",
+          "ttft_ms": 14740.558069000032,
+          "tpot_ms": 240.37557433333254
+        },
+        {
+          "policy": "recent",
+          "ttft_ms": 14725.237009000011,
+          "tpot_ms": 235.63840433333402
+        },
+        {
+          "policy": "past",
+          "ttft_ms": 14743.752443000005,
+          "tpot_ms": 240.10966466666636
+        },
+        {
+          "policy": "full",
+          "ttft_ms": 14745.313968000006,
+          "tpot_ms": 242.38608100000647
+        },
+        {
+          "policy": "past",
+          "ttft_ms": 14741.782202000024,
+          "tpot_ms": 239.34057233333306
+        },
+        {
+          "policy": "full",
+          "ttft_ms": 14738.060862999988,
+          "tpot_ms": 243.87126433333606
+        },
+        {
+          "policy": "recent",
+          "ttft_ms": 14728.214475000015,
+          "tpot_ms": 235.8959783333224
+        }
+      ]
+    },
+    {
+      "position": "recent",
+      "target": "green",
+      "prompt_ids": [
+        151644,
+        872,
+        198,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        785,
+        6234,
+        1894,
+        374,
+        6176,
+        13,
+        3555,
+        374,
+        279,
+        6234,
+        1894,
+        30,
+        21806,
+        448,
+        1172,
+        279,
+        1894,
+        13,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "diagnostics": {
+        "full": {
+          "ids": [
+            13250,
+            151645,
+            198,
+            151643
+          ],
+          "text": "green\n",
+          "correct": true,
+          "max_prompt_logit_error": 0.0,
+          "evictions": [],
+          "resident_bytes": 28311552,
+          "table_score_bytes": 96,
+          "peak_layer_gather_bytes": 778240
+        },
+        "recent": {
+          "ids": [
+            40,
+            198,
+            198,
+            271
+          ],
+          "text": "I\n\n\n\n",
+          "correct": false,
+          "max_prompt_logit_error": 42.10490417480469,
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 0,
+              "admitted": 3
+            },
+            {
+              "step": 64,
+              "evicted": 1,
+              "admitted": 4
+            },
+            {
+              "step": 80,
+              "evicted": 2,
+              "admitted": 5
+            }
+          ],
+          "resident_bytes": 14155776,
+          "table_score_bytes": 48,
+          "peak_layer_gather_bytes": 393216
+        },
+        "past": {
+          "ids": [
+            12203,
+            151645,
+            198,
+            151643
+          ],
+          "text": "blue\n",
+          "correct": false,
+          "max_prompt_logit_error": 26.646106719970703,
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 2,
+              "admitted": 3
+            },
+            {
+              "step": 64,
+              "evicted": 3,
+              "admitted": 4
+            },
+            {
+              "step": 80,
+              "evicted": 4,
+              "admitted": 5
+            }
+          ],
+          "resident_bytes": 14155776,
+          "table_score_bytes": 48,
+          "peak_layer_gather_bytes": 393216
+        }
+      },
+      "trials": [
+        {
+          "policy": "full",
+          "ttft_ms": 14761.184492999973,
+          "tpot_ms": 243.52161933332658
+        },
+        {
+          "policy": "recent",
+          "ttft_ms": 14730.474922999974,
+          "tpot_ms": 236.9887980000082
+        },
+        {
+          "policy": "past",
+          "ttft_ms": 14764.665867000076,
+          "tpot_ms": 240.4545249999804
+        },
+        {
+          "policy": "recent",
+          "ttft_ms": 14735.084495000025,
+          "tpot_ms": 236.9710736666472
+        },
+        {
+          "policy": "past",
+          "ttft_ms": 14750.485346999994,
+          "tpot_ms": 239.72354933334827
+        },
+        {
+          "policy": "full",
+          "ttft_ms": 14750.716089999969,
+          "tpot_ms": 243.08472433331949
+        },
+        {
+          "policy": "past",
+          "ttft_ms": 14742.87558599997,
+          "tpot_ms": 240.39773633334485
+        },
+        {
+          "policy": "full",
+          "ttft_ms": 14740.083346999996,
+          "tpot_ms": 245.03467900001397
+        },
+        {
+          "policy": "recent",
+          "ttft_ms": 14724.741446000053,
+          "tpot_ms": 235.8633029999737
+        }
+      ]
+    }
+  ]
+}

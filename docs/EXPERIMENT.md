@@ -30,3 +30,17 @@ AWS confirmed M3 instance termination and deletion of the temporary security gro
 ## M4 — full-cache page parity
 
 On 2026-11-30, seven comparisons spanning 15–33 tokens passed on Qwen3-4B-Instruct-2507 Q4_0 on a Sydney i4i.xlarge. The runner verified the packed GGUF checksum from M3 and used the same AVX2 kernel and four CPU threads. All greedy IDs matched. Resident page payload grew from 4.5 MiB at 16 tokens to 9 MiB at 17 and 13.5 MiB at 33. The local Qwen3-0.6B FP32 check also passed all seven comparisons. These runs establish correctness of paged storage with dense attention. The fixed-budget quality and timing comparison is pending. [4B per-prefix errors and bytes](../cpu-engine/results/sydney-i4i-xlarge/m4-paging-parity.json) · [Local 0.6B results](../cpu-engine/results/local-qwen3-0.6b/paging-parity.json) · [Reproduction and M4 plan](cpu-cache-pressure.md)
+
+## M4 — forced eviction on the 4B CPU decoder
+
+A Sydney i4i.xlarge ran the fixed two-case pilot with the M3 Q4_0 fixture and AVX2 kernel. The six-page control matched contiguous first-answer logits exactly on both prompts. The constrained arms used three page slots and evicted three times on each prompt. Recent evicted pages 0, 1 and 2 in order. Past attention evicted 2, 3 and 4, retaining the opening pages. Physical slots were reused while attention saw surviving tokens in logical order.
+
+| Policy | Early blue fact | Recent green fact | Resident KV | Median subsequent ms/token (early / recent) |
+| --- | --- | --- | ---: | ---: |
+| Full | blue | green | 27 MiB | 243.4 / 243.5 |
+| Recent | The secret color is | I | 13.5 MiB | 235.9 / 237.0 |
+| Past attention | blue | blue | 13.5 MiB | 240.1 / 240.4 |
+
+The score uses the first alphabetic word of four greedy tokens. Past attention preserved the early answer and missed the recent one. It gave the same color twice, so these cases cannot distinguish recall from an answer preference. Both constrained arms reduced resident payload by half. Payload, table and score tensors, and peak layer-gather workspace are recorded separately. The byte counts omit Python and allocator overhead. End-to-end timing includes the attention scoring used for eviction.
+
+The first launch terminated before its final record was recovered. A repeat of the same workload and policies produced the complete record with 18 timed trials and six diagnostic runs. Only the repeat contributes to the table. Next, cross both colors with both positions, counterbalance additional values, and compare an arm that always protects the opening instruction page. This would test the role of losing instructions independently of losing the fact. [Raw trial data](../cpu-engine/results/sydney-i4i-xlarge/m4-pressure.json) · [Protocol and reproduction](cpu-cache-pressure.md)
