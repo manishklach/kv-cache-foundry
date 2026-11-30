@@ -119,11 +119,34 @@ def make_prompt(tok, page, color, question):
     return torch.tensor(ids)
 
 
+def shipment_cases(tok):
+    enc = lambda text: tok.encode(text, add_special_tokens=False)
+    header = enc("<|im_start|>user\n")
+    filler = enc(" The notebook contains ordinary notes about a quiet afternoon.") * 16
+    for first in ("rail", "air"):
+        second = "air" if first == "rail" else "rail"
+        for rail_color, air_color in (("amber", "violet"), ("violet", "amber")):
+            colors = {"rail": rail_color, "air": air_color}
+            ids = header + filler[:48-len(header)]
+            ids += enc(f" The {first} shipment label is {colors[first]}.")
+            ids += filler[:64-len(ids)]
+            ids += enc(f" The {second} shipment label is {colors[second]}.")
+            for shipment, cue in (("rail", "train"), ("air", "plane")):
+                suffix = enc(f" Question: For the {cue} consignment, what hue is on its tag? One word.<|im_end|>\n<|im_start|>assistant\n")
+                prompt = ids + suffix
+                assert 80 < len(prompt) <= 93 and cue in tok.decode(prompt[64:80])
+                page = 3 if shipment == first else 4
+                yield dict(first_shipment=first, colors=colors, queried_shipment=shipment,
+                           cue=cue, fact_page=page, target=colors[shipment], prompt_ids=prompt)
+
+
 @torch.inference_mode()
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--semantic", action="store_true")
-    semantic = parser.parse_args().semantic
+    parser.add_argument("--shipments", action="store_true", help="Test two competing shipment facts")
+    args = parser.parse_args()
+    semantic = args.semantic
     torch.set_num_threads(4)
     with open("m3.gguf", "rb") as f:
         digest = hashlib.file_digest(f, "sha256").hexdigest()
@@ -136,37 +159,45 @@ def main():
     weights["lm_head.weight"] = weights["model.embed_tokens.weight"]
     linear = load_kernel("avx2.so")
     rows = []
-    for page in (2, 3):
-        for color in ("amber", "violet"):
-            for wording, question in QUESTIONS.items():
-                ids = make_prompt(tok, page, color, question)
-                row = dict(fact_page=page, target=color, wording=wording, prompt_ids=ids.tolist(), arms={})
-                for arm in (("semantic", "question") if semantic else ("full", "novelty", "question")):
-                    if arm == "semantic":
-                        cache = SemanticCache(cfg, tok, weights["model.embed_tokens.weight"])
-                    elif arm == "question":
-                        cache = QuestionCache(cfg, tok)
-                    else:
-                        cache = BudgetCache(cfg, 96, 6 if arm=="full" else 3,
-                                            "full" if arm=="full" else "pinned_novelty", [])
-                    for chunk in ids.split(16):
-                        logits = forward(chunk, weights, cfg, cache, linear)
-                    resident = sorted(cache.page_ids.tolist())
-                    output = [int(logits.argmax())]
-                    for _ in range(3):
-                        logits = forward(torch.tensor(output[-1:]), weights, cfg, cache, linear)
-                        output.append(int(logits.argmax()))
-                    answer = tok.decode(output, skip_special_tokens=True)
-                    words = re.findall("[a-z]+", answer.lower())
-                    detail = dict(resident=resident, evictions=cache.events, ids=output,
-                                  answer=answer, correct=bool(words and words[0] == color))
-                    if arm in ("question", "semantic"):
-                        assert cache.final["step"] == 80 and cache.final["query_ids"]
-                        detail["last_decision"] = cache.final
-                    row["arms"][arm] = detail
-                rows.append(row)
-                print("Completed", page,color,wording,flush=True)
-    Path("semantic.json" if semantic else "question.json").write_text(json.dumps(dict(gguf_sha256=digest,cases=rows)))
+    if args.shipments:
+        cases = shipment_cases(tok)
+        arms = ("full", "question", "semantic")
+    else:
+        cases = (dict(fact_page=page, target=color, wording=wording,
+                      prompt_ids=make_prompt(tok, page, color, question).tolist())
+                 for page in (2, 3) for color in ("amber", "violet")
+                 for wording, question in QUESTIONS.items())
+        arms = ("semantic", "question") if semantic else ("full", "novelty", "question")
+    for row in cases:
+        ids = torch.tensor(row["prompt_ids"])
+        color = row["target"]
+        row["arms"] = {}
+        for arm in arms:
+            if arm == "semantic":
+                cache = SemanticCache(cfg, tok, weights["model.embed_tokens.weight"])
+            elif arm == "question":
+                cache = QuestionCache(cfg, tok)
+            else:
+                cache = BudgetCache(cfg, 96, 6 if arm=="full" else 3,
+                                    "full" if arm=="full" else "pinned_novelty", [])
+            for chunk in ids.split(16):
+                logits = forward(chunk, weights, cfg, cache, linear)
+            resident = sorted(cache.page_ids.tolist())
+            output = [int(logits.argmax())]
+            for _ in range(3):
+                logits = forward(torch.tensor(output[-1:]), weights, cfg, cache, linear)
+                output.append(int(logits.argmax()))
+            answer = tok.decode(output, skip_special_tokens=True)
+            words = re.findall("[a-z]+", answer.lower())
+            detail = dict(resident=resident, evictions=cache.events, ids=output,
+                          answer=answer, correct=bool(words and words[0] == color))
+            if arm in ("question", "semantic"):
+                assert cache.final["step"] == 80 and cache.final["query_ids"]
+                detail["last_decision"] = cache.final
+            row["arms"][arm] = detail
+        rows.append(row)
+        print("Completed", len(rows), flush=True)
+    Path("shipments.json" if args.shipments else "semantic.json" if semantic else "question.json").write_text(json.dumps(dict(gguf_sha256=digest,cases=rows)))
 
 
 if __name__ == "__main__":
