@@ -22,6 +22,17 @@ class BudgetCacheTest(unittest.TestCase):
             self.assertEqual(cache.events, [dict(step=48, evicted=victim, admitted=3)])
             self.assertIn(0, cache.page_ids.tolist())
 
+    def test_fact_pin_starts_at_admission_and_survives_reuse(self):
+        cfg = SimpleNamespace(num_hidden_layers=1, num_key_value_heads=1, head_dim=2)
+        for fact in (2, 3):
+            cache = BudgetCache(cfg, 96, 3, "pinned_recent", [], fact_page=fact)
+            for page in range(6):
+                cache.prepare(page*16, (page+1)*16)
+                resident = cache.page_ids.tolist()
+                self.assertEqual(fact in resident, page >= fact)
+                self.assertIn(0, resident)
+            self.assertEqual(sorted(resident), [0, fact, 5])
+
     def test_reused_slots_preserve_logical_order(self):
         cfg = SimpleNamespace(num_hidden_layers=1, num_key_value_heads=1, head_dim=2)
         for policy, victim in (("recent", 0), ("past", 1), ("pinned_recent", 1)):

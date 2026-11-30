@@ -5,11 +5,16 @@ import torch
 class BudgetCache:
     page_size = 16
 
-    def __init__(self, cfg, capacity, slots, policy, events=None):
+    def __init__(self, cfg, capacity, slots, policy, events=None, fact_page=None):
         if policy not in ("full", "recent", "past", "pinned_recent", "pinned_past") or slots < 1:
             raise ValueError("Invalid cache configuration")
         if policy.startswith("pinned_") and slots < 2:
             raise ValueError("Pinning the opening page requires two slots")
+        self.protected = {0} if policy.startswith("pinned_") else set()
+        if fact_page is not None:
+            if policy != "pinned_recent" or slots < 3 or fact_page <= 0:
+                raise ValueError("Fact-page diagnostic needs protected recency and three slots")
+            self.protected.add(fact_page)
         self.capacity = capacity
         self.policy = policy
         self.uses_history = policy in ("past", "pinned_past")
@@ -33,7 +38,7 @@ class BudgetCache:
                 if self.policy == "full":
                     raise ValueError("Full cache exhausted")
                 eligible = [i for i in range(len(self.page_ids))
-                            if not self.policy.startswith("pinned_") or int(self.page_ids[i]) != 0]
+                            if int(self.page_ids[i]) not in self.protected]
                 self.slot = min(eligible, key=lambda i: (
                     float(self.scores[i]) if self.uses_history else 0, int(self.page_ids[i])))
                 if self.events is not None:

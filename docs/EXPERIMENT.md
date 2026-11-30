@@ -85,3 +85,22 @@ The Sydney i4i.xlarge used the pinned 4B Q4_0 fixture, AVX2 kernel and four CPU 
 | 3 | red | full | 0, 1, 2, 3, 4, 5 | True | red | True |
 | 3 | red | pinned_recent | 0, 4, 5 | False | The secret color is | False |
 | 3 | red | pinned_past | 0, 1, 5 | False | blue | False |
+
+## Middle-page budget sweep and known-fact diagnostic
+
+The same six saved 92-token sequences ran on the Sydney i4i.xlarge using the pinned Q4_0 4B fixture. Thirty new diagnostics cover two protected policies at four and five slots plus one deliberately informed three-slot arm per prompt. Retention is measured immediately before the first generated token. Quality uses the first alphabetic word of the four-token output.
+
+| Policy | Slots | Resident KV MiB | Fact retained | Correct |
+| --- | ---: | ---: | ---: | ---: |
+| Protected recency | 3 | 13.5 | 0/6 | 1/6 |
+| Protected past attention | 3 | 13.5 | 0/6 | 2/6 |
+| Protected recency | 4 | 18 | 3/6 | 3/6 |
+| Protected past attention | 4 | 18 | 3/6 | 4/6 |
+| Protected recency | 5 | 22.5 | 6/6 | 6/6 |
+| Protected past attention | 5 | 22.5 | 6/6 | 6/6 |
+| Known-fact page + opening page | 3 | 13.5 | 6/6 | 6/6 |
+| Full cache | 6 | 27 | 6/6 | 6/6 |
+
+At four slots, recency retained facts on page 3 and past attention retained facts on page 2. Both answered every retained fact correctly. The extra correct answer for past attention came from responding blue to all three page-3 cases after eviction. Five was the first tested slot count at which each ordinary policy retained all six facts and answered all six correctly. With the fact location supplied, three slots sufficed: the opening page, the fact page and the current page. This establishes sufficiency on this template and leaves identifying the right page without the label as the policy challenge.
+
+The three-slot ordinary policies and six-slot full cache are prior controls on identical inputs. The sweep collected diagnostic outputs only. [New per-prompt records](../cpu-engine/results/sydney-i4i-xlarge/m4-budget-sweep.json) · [Prior controls](../cpu-engine/results/sydney-i4i-xlarge/m4-middle.json)

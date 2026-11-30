@@ -46,8 +46,9 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--crossed", action="store_true", help="Run the four-case protected-page quality experiment")
     parser.add_argument("--middle", action="store_true", help="Compare protected policies on middle-page facts")
+    parser.add_argument("--sweep", type=Path, metavar="MIDDLE_JSON", help="Replay saved middle-page prompt IDs")
     args = parser.parse_args()
-    crossed, middle = args.crossed, args.middle
+    crossed, middle = args.crossed, args.middle or args.sweep is not None
     if crossed and middle:
         parser.error("Choose one experiment")
     torch.set_num_threads(4)
@@ -67,9 +68,14 @@ def main():
         cases += [(True, "green"), (False, "blue")]
     if middle:
         cases = [(page, color) for page in (2, 3) for color in ("blue", "green", "red")]
+    if args.sweep:
+        previous = json.loads(args.sweep.read_text())
+        assert previous["gguf_sha256"] == digest
+        saved = {(c["fact_page"], c["target"]): c["prompt_ids"] for c in previous["cases"]}
+        assert set(saved) == set(cases)
     for position, target in cases:
         if middle:
-            ids = middle_prompt(tok, position, target)
+            ids = torch.tensor(saved[position, target]) if args.sweep else middle_prompt(tok, position, target)
             label = f"page-{position}"
         else:
             ids = prompt(tok, position, target)
@@ -82,9 +88,10 @@ def main():
         report["cases"].append(row)
         refcache = KVCache(cfg.num_hidden_layers, cfg.num_key_value_heads, 96, cfg.head_dim, torch.float32)
         ref = forward(ids, weights, cfg, refcache, linear)
-        def run(policy, diagnostics):
+        def run(policy, diagnostics, slots=None, fact_page=None):
             events = [] if diagnostics else None
-            cache = BudgetCache(cfg, 96, 6 if policy == "full" else 3, policy, events)
+            slots = slots or (6 if policy == "full" else 3)
+            cache = BudgetCache(cfg, 96, slots, policy, events, fact_page)
             start = perf_counter()
             for chunk in ids.split(16):
                 logits = forward(chunk, weights, cfg, cache, linear)
@@ -103,9 +110,11 @@ def main():
                 torch.testing.assert_close(first_logits, ref, atol=0.002, rtol=0.0001)
                 assert tokens[0] == int(ref.argmax())
             else:
-                assert len(events) == 3
-                if policy == "pinned_recent":
-                    assert [e["evicted"] for e in events] == [1, 2, 3]
+                assert len(events) == 6 - slots
+                if fact_page is not None:
+                    assert resident == [0, fact_page, 5]
+                elif policy == "pinned_recent":
+                    assert [e["evicted"] for e in events] == list(range(1, 7-slots))
             decoded = tok.decode(tokens, skip_special_tokens=True)
             words = re.findall(r"[a-z]+", decoded.lower())
             return dict(**({"resident_at_answer": resident} if middle else {}), ids=tokens, text=decoded, correct=bool(words and words[0]==target),
@@ -117,12 +126,18 @@ def main():
             policies.append("pinned_recent")
         if middle:
             policies = ["full", "pinned_recent", "pinned_past"]
-        for policy in policies:
-            row["diagnostics"][policy] = run(policy, True)
+        if args.sweep:
+            for slots in (4, 5):
+                for policy in ("pinned_recent", "pinned_past"):
+                    row["diagnostics"][f"{policy}_{slots}"] = run(policy, True, slots)
+            row["diagnostics"]["known_fact_3"] = run("pinned_recent", True, 3, position)
+        else:
+            for policy in policies:
+                row["diagnostics"][policy] = run(policy, True)
         for repeat in range(0 if crossed or middle else 3):
             for policy in policies[repeat:]+policies[:repeat]:
                 row["trials"].append(run(policy, False))
-        Path("middle.json" if middle else "crossed.json" if crossed else "pressure.json").write_text(json.dumps(report))
+        Path("sweep.json" if args.sweep else "middle.json" if middle else "crossed.json" if crossed else "pressure.json").write_text(json.dumps(report))
         print("Completed", row["position"], flush=True)
 
 
