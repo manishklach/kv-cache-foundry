@@ -10,7 +10,7 @@ from budget_cache import BudgetCache
 class BudgetCacheTest(unittest.TestCase):
     def test_reused_slots_preserve_logical_order(self):
         cfg = SimpleNamespace(num_hidden_layers=1, num_key_value_heads=1, head_dim=2)
-        for policy, victim in (("recent", 0), ("past", 1)):
+        for policy, victim in (("recent", 0), ("past", 1), ("pinned_recent", 1)):
             with self.subTest(policy=policy):
                 events = []
                 cache = BudgetCache(cfg, 48, 2, policy, events)

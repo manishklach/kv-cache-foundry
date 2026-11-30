@@ -44,3 +44,18 @@ A Sydney i4i.xlarge ran the fixed two-case pilot with the M3 Q4_0 fixture and AV
 The score uses the first alphabetic word of four greedy tokens. Past attention preserved the early answer and missed the recent one. It gave the same color twice, so these cases cannot distinguish recall from an answer preference. Both constrained arms reduced resident payload by half. Payload, table and score tensors, and peak layer-gather workspace are recorded separately. The byte counts omit Python and allocator overhead. End-to-end timing includes the attention scoring used for eviction.
 
 The first launch terminated before its final record was recovered. A repeat of the same workload and policies produced the complete record with 18 timed trials and six diagnostic runs. Only the repeat contributes to the table. Next, cross both colors with both positions, counterbalance additional values, and compare an arm that always protects the opening instruction page. This would test the role of losing instructions independently of losing the fact. [Raw trial data](../cpu-engine/results/sydney-i4i-xlarge/m4-pressure.json) · [Protocol and reproduction](cpu-cache-pressure.md)
+
+## M4 — crossed colors and protected opening page
+
+On the Sydney i4i.xlarge, opening-page protection with recency answered all four 92-token prompts correctly using three 16-token KV slots (13.5 MiB payload). Full cache answered 4/4 using six slots (27 MiB), plain recency 0/4 and past attention 3/4. The repeat used the same Q4_0 fixture and four-thread AVX2 decoder. Shared prompts and generated IDs for the three original policies reproduced the prior pilot exactly.
+
+| Target | Full | Recent | Past attention | Protected opening + recent |
+| --- | --- | --- | --- | --- |
+| Early blue | blue | The secret color is | blue | blue |
+| Early green | green | The secret color is | green | green |
+| Recent blue | blue | I | blue | blue |
+| Recent green | green | I | blue | green |
+
+At the answer step, protected recency held logical pages 0, 4 and 5. The early color was on page 0, the recent color on page 4, and the answer-format instruction on page 5. Plain recency held pages 3, 4 and 5. Swapping page 3 for page 0 restored both recent answers even though both policies retained the recent fact. This establishes an opening-page effect on this template. The role marker, filler, and previously computed representations still vary together. Past attention held pages 0, 1 and 5. It tracked both early colors but answered blue on both recent cases after evicting page 4.
+
+The original launch finished the four cases but failed to upload its output (HTTP 400). The reported numbers use one complete frozen repeat, 16 diagnostic runs. No speed comparison was collected. The next discriminating test places facts on middle pages with varied values, with the opening page protected in both recency and past-attention arms. [Raw records](../cpu-engine/results/sydney-i4i-xlarge/m4-crossed.json)

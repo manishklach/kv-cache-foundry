@@ -1,0 +1,841 @@
+{
+  "gguf_sha256": "07a1d4350ded5161233cde7ddd08b0868692e5a3626e4bf9c5529ce6780d297e",
+  "cases": [
+    {
+      "position": "early",
+      "target": "blue",
+      "prompt_ids": [
+        151644,
+        872,
+        198,
+        785,
+        6234,
+        1894,
+        374,
+        6303,
+        13,
+        220,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        3838,
+        374,
+        279,
+        6234,
+        1894,
+        30,
+        21806,
+        448,
+        1172,
+        279,
+        1894,
+        13,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "diagnostics": {
+        "full": {
+          "ids": [
+            12203,
+            151645,
+            198,
+            151643
+          ],
+          "text": "blue\n",
+          "correct": true,
+          "max_prompt_logit_error": 0.0,
+          "evictions": [],
+          "resident_bytes": 28311552,
+          "table_score_bytes": 96,
+          "peak_layer_gather_bytes": 778240
+        },
+        "recent": {
+          "ids": [
+            785,
+            6234,
+            1894,
+            374
+          ],
+          "text": "The secret color is",
+          "correct": false,
+          "max_prompt_logit_error": 36.03010559082031,
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 0,
+              "admitted": 3
+            },
+            {
+              "step": 64,
+              "evicted": 1,
+              "admitted": 4
+            },
+            {
+              "step": 80,
+              "evicted": 2,
+              "admitted": 5
+            }
+          ],
+          "resident_bytes": 14155776,
+          "table_score_bytes": 48,
+          "peak_layer_gather_bytes": 393216
+        },
+        "past": {
+          "ids": [
+            12203,
+            151645,
+            198,
+            151643
+          ],
+          "text": "blue\n",
+          "correct": true,
+          "max_prompt_logit_error": 5.814210891723633,
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 2,
+              "admitted": 3
+            },
+            {
+              "step": 64,
+              "evicted": 3,
+              "admitted": 4
+            },
+            {
+              "step": 80,
+              "evicted": 4,
+              "admitted": 5
+            }
+          ],
+          "resident_bytes": 14155776,
+          "table_score_bytes": 48,
+          "peak_layer_gather_bytes": 393216
+        },
+        "pinned_recent": {
+          "ids": [
+            12203,
+            151645,
+            198,
+            151643
+          ],
+          "text": "blue\n",
+          "correct": true,
+          "max_prompt_logit_error": 1.197740077972412,
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 1,
+              "admitted": 3
+            },
+            {
+              "step": 64,
+              "evicted": 2,
+              "admitted": 4
+            },
+            {
+              "step": 80,
+              "evicted": 3,
+              "admitted": 5
+            }
+          ],
+          "resident_bytes": 14155776,
+          "table_score_bytes": 48,
+          "peak_layer_gather_bytes": 393216
+        }
+      },
+      "trials": []
+    },
+    {
+      "position": "recent",
+      "target": "green",
+      "prompt_ids": [
+        151644,
+        872,
+        198,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        785,
+        6234,
+        1894,
+        374,
+        6176,
+        13,
+        3555,
+        374,
+        279,
+        6234,
+        1894,
+        30,
+        21806,
+        448,
+        1172,
+        279,
+        1894,
+        13,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "diagnostics": {
+        "full": {
+          "ids": [
+            13250,
+            151645,
+            198,
+            151643
+          ],
+          "text": "green\n",
+          "correct": true,
+          "max_prompt_logit_error": 0.0,
+          "evictions": [],
+          "resident_bytes": 28311552,
+          "table_score_bytes": 96,
+          "peak_layer_gather_bytes": 778240
+        },
+        "recent": {
+          "ids": [
+            40,
+            198,
+            198,
+            271
+          ],
+          "text": "I\n\n\n\n",
+          "correct": false,
+          "max_prompt_logit_error": 42.10490417480469,
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 0,
+              "admitted": 3
+            },
+            {
+              "step": 64,
+              "evicted": 1,
+              "admitted": 4
+            },
+            {
+              "step": 80,
+              "evicted": 2,
+              "admitted": 5
+            }
+          ],
+          "resident_bytes": 14155776,
+          "table_score_bytes": 48,
+          "peak_layer_gather_bytes": 393216
+        },
+        "past": {
+          "ids": [
+            12203,
+            151645,
+            198,
+            151643
+          ],
+          "text": "blue\n",
+          "correct": false,
+          "max_prompt_logit_error": 26.646106719970703,
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 2,
+              "admitted": 3
+            },
+            {
+              "step": 64,
+              "evicted": 3,
+              "admitted": 4
+            },
+            {
+              "step": 80,
+              "evicted": 4,
+              "admitted": 5
+            }
+          ],
+          "resident_bytes": 14155776,
+          "table_score_bytes": 48,
+          "peak_layer_gather_bytes": 393216
+        },
+        "pinned_recent": {
+          "ids": [
+            13250,
+            151645,
+            198,
+            151643
+          ],
+          "text": "green\n",
+          "correct": true,
+          "max_prompt_logit_error": 1.226820945739746,
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 1,
+              "admitted": 3
+            },
+            {
+              "step": 64,
+              "evicted": 2,
+              "admitted": 4
+            },
+            {
+              "step": 80,
+              "evicted": 3,
+              "admitted": 5
+            }
+          ],
+          "resident_bytes": 14155776,
+          "table_score_bytes": 48,
+          "peak_layer_gather_bytes": 393216
+        }
+      },
+      "trials": []
+    },
+    {
+      "position": "early",
+      "target": "green",
+      "prompt_ids": [
+        151644,
+        872,
+        198,
+        785,
+        6234,
+        1894,
+        374,
+        6176,
+        13,
+        220,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        3838,
+        374,
+        279,
+        6234,
+        1894,
+        30,
+        21806,
+        448,
+        1172,
+        279,
+        1894,
+        13,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "diagnostics": {
+        "full": {
+          "ids": [
+            13250,
+            151645,
+            198,
+            151643
+          ],
+          "text": "green\n",
+          "correct": true,
+          "max_prompt_logit_error": 0.0,
+          "evictions": [],
+          "resident_bytes": 28311552,
+          "table_score_bytes": 96,
+          "peak_layer_gather_bytes": 778240
+        },
+        "recent": {
+          "ids": [
+            785,
+            6234,
+            1894,
+            374
+          ],
+          "text": "The secret color is",
+          "correct": false,
+          "max_prompt_logit_error": 37.10184097290039,
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 0,
+              "admitted": 3
+            },
+            {
+              "step": 64,
+              "evicted": 1,
+              "admitted": 4
+            },
+            {
+              "step": 80,
+              "evicted": 2,
+              "admitted": 5
+            }
+          ],
+          "resident_bytes": 14155776,
+          "table_score_bytes": 48,
+          "peak_layer_gather_bytes": 393216
+        },
+        "past": {
+          "ids": [
+            13250,
+            151645,
+            198,
+            151643
+          ],
+          "text": "green\n",
+          "correct": true,
+          "max_prompt_logit_error": 6.510095596313477,
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 2,
+              "admitted": 3
+            },
+            {
+              "step": 64,
+              "evicted": 3,
+              "admitted": 4
+            },
+            {
+              "step": 80,
+              "evicted": 4,
+              "admitted": 5
+            }
+          ],
+          "resident_bytes": 14155776,
+          "table_score_bytes": 48,
+          "peak_layer_gather_bytes": 393216
+        },
+        "pinned_recent": {
+          "ids": [
+            13250,
+            151645,
+            198,
+            151643
+          ],
+          "text": "green\n",
+          "correct": true,
+          "max_prompt_logit_error": 1.260533332824707,
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 1,
+              "admitted": 3
+            },
+            {
+              "step": 64,
+              "evicted": 2,
+              "admitted": 4
+            },
+            {
+              "step": 80,
+              "evicted": 3,
+              "admitted": 5
+            }
+          ],
+          "resident_bytes": 14155776,
+          "table_score_bytes": 48,
+          "peak_layer_gather_bytes": 393216
+        }
+      },
+      "trials": []
+    },
+    {
+      "position": "recent",
+      "target": "blue",
+      "prompt_ids": [
+        151644,
+        872,
+        198,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        264,
+        11340,
+        13354,
+        13,
+        576,
+        37166,
+        5610,
+        19119,
+        8388,
+        911,
+        785,
+        6234,
+        1894,
+        374,
+        6303,
+        13,
+        3555,
+        374,
+        279,
+        6234,
+        1894,
+        30,
+        21806,
+        448,
+        1172,
+        279,
+        1894,
+        13,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "diagnostics": {
+        "full": {
+          "ids": [
+            12203,
+            151645,
+            198,
+            151643
+          ],
+          "text": "blue\n",
+          "correct": true,
+          "max_prompt_logit_error": 0.0,
+          "evictions": [],
+          "resident_bytes": 28311552,
+          "table_score_bytes": 96,
+          "peak_layer_gather_bytes": 778240
+        },
+        "recent": {
+          "ids": [
+            40,
+            198,
+            271,
+            271
+          ],
+          "text": "I\n\n\n\n\n",
+          "correct": false,
+          "max_prompt_logit_error": 42.41176986694336,
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 0,
+              "admitted": 3
+            },
+            {
+              "step": 64,
+              "evicted": 1,
+              "admitted": 4
+            },
+            {
+              "step": 80,
+              "evicted": 2,
+              "admitted": 5
+            }
+          ],
+          "resident_bytes": 14155776,
+          "table_score_bytes": 48,
+          "peak_layer_gather_bytes": 393216
+        },
+        "past": {
+          "ids": [
+            12203,
+            151645,
+            198,
+            151643
+          ],
+          "text": "blue\n",
+          "correct": true,
+          "max_prompt_logit_error": 17.873287200927734,
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 2,
+              "admitted": 3
+            },
+            {
+              "step": 64,
+              "evicted": 3,
+              "admitted": 4
+            },
+            {
+              "step": 80,
+              "evicted": 4,
+              "admitted": 5
+            }
+          ],
+          "resident_bytes": 14155776,
+          "table_score_bytes": 48,
+          "peak_layer_gather_bytes": 393216
+        },
+        "pinned_recent": {
+          "ids": [
+            12203,
+            151645,
+            198,
+            151643
+          ],
+          "text": "blue\n",
+          "correct": true,
+          "max_prompt_logit_error": 1.0850849151611328,
+          "evictions": [
+            {
+              "step": 48,
+              "evicted": 1,
+              "admitted": 3
+            },
+            {
+              "step": 64,
+              "evicted": 2,
+              "admitted": 4
+            },
+            {
+              "step": 80,
+              "evicted": 3,
+              "admitted": 5
+            }
+          ],
+          "resident_bytes": 14155776,
+          "table_score_bytes": 48,
+          "peak_layer_gather_bytes": 393216
+        }
+      },
+      "trials": []
+    }
+  ]
+}
