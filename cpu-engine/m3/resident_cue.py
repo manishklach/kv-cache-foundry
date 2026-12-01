@@ -41,12 +41,18 @@ def cases(tok, format_name, exact_words=False):
 @torch.inference_mode()
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--exact-words", action="store_true", help="Run both full-cache wording controls with rail/air questions.")
-    exact_words = parser.parse_args().exact_words
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--exact-words", action="store_true", help="Run both full-cache wording controls with rail/air questions.")
+    modes.add_argument("--exact-three", action="store_true", help="Compare three-slot policies on exact-word completions.")
+    args = parser.parse_args()
+    exact_words = args.exact_words or args.exact_three
     cfg, tok, weights, linear, digest = load_fixture()
     report = dict(gguf_sha256=digest, screens=[], cases=[])
     path = Path("exact-cue.json" if exact_words else "resident-cue.json")
-    for form in ("direct", "completion"):
+    if args.exact_three:
+        path = Path("exact-three.json")
+    forms = ("completion",) if args.exact_three else ("direct", "completion")
+    for form in forms:
         rows = list(cases(tok, form, exact_words))
         for row in rows:
             cache = BudgetCache(cfg, 96, 6, "full", [])
@@ -56,7 +62,7 @@ def main():
         report["screens"].append(dict(form=form, correct=passed, cases=[
             {**row, "arms": dict(row["arms"])} for row in rows]))
         print("Full control", form, passed, flush=True)
-        if passed == 8 and not exact_words:
+        if passed == 8 and not args.exact_words:
             report["selected_form"] = form
             report["cases"] = rows
             break
@@ -69,7 +75,7 @@ def main():
                                  cfg, linear, tok, row["target"])
             assert 5 in detail["resident"]
             if name == "semantic":
-                assert set(detail["evictions"][-1]["eligible_scores"]) == {"3", "4"}
+                assert set(detail["evictions"][-1]["eligible_scores"]) == {3, 4}
             else:
                 assert row["fact_page"] in detail["resident"]
             row["arms"][name] = detail

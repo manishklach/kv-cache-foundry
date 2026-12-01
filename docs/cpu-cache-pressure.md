@@ -65,3 +65,7 @@ Reuse the eight shipment, order and color combinations. Put the one-color answer
 ### Exact shipment words with full cache
 
 Repeat both resident-cue wording controls using rail in place of train and air in place of plane at both question positions. Compare each answer with its previously recorded paraphrase counterpart. Require the same fixture digest and 92 input positions, exactly two substituted token IDs, and all six pages present at the end of decoding. Use the same four-token generation and exact first-word scoring. Report rail and air separately for each wording. Run both forms regardless of the first form's score.
+
+### Three-slot comparison on exact-word completions
+
+Run the eight exact-word completion prompts with the full, semantic and known-fact caches. Require the six-page control to reproduce all eight correct answers before comparing the two three-slot arms. Compare each prompt and its full-cache generated IDs with the saved exact-word control. Score retention at the end of prefill and the first alphabetic word in four generated tokens. At token 80 the semantic scorer may use only the marked question prefix already seen. The known-fact control receives the location of the requested page.

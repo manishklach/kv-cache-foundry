@@ -37,7 +37,7 @@ On those same four paraphrase cases, [semantic scoring with frozen Qwen input em
 
 With [two plausible shipment facts](docs/EXPERIMENT.md#two-competing-shipments-at-three-slots), semantic eviction kept the requested page in 6/8 prompts and produced the correct first word in 2/8. Full cache answered 4/8. A [follow-up with the question cue repeated on the final page](docs/EXPERIMENT.md#shipment-recall-with-a-resident-question-cue) scored 4/8 with full cache under both wordings, below the threshold for testing eviction. [Matching the shipment words exactly](docs/EXPERIMENT.md#exact-shipment-words-with-full-cache) raised full-cache completion accuracy to 8/8. Direct questions remained at 4/8.
 
-**Next experiment.** Reuse the eight exact-word completion prompts at three slots. Compare semantic selection with deliberate retention of the requested page, checking both retention and answer accuracy against the 8/8 full-cache baseline.
+On the [exact-word three-slot comparison](docs/EXPERIMENT.md#three-slot-exact-word-shipment-recall), semantic selection kept the requested page and answered 8/8, matching both full cache and deliberate retention at half the full KV payload. The next comparison is exact-word overlap on those same prompts.
 
 ## Unified cost model prototype
 

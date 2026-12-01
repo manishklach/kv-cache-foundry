@@ -176,3 +176,11 @@ Each of the 16 exact-word prompts differed from its recorded paraphrase counterp
 Exact wording recovered every missed completion and preserved all four previously correct completions. For direct questions, every violet answer passed and every amber answer began with the joined word “amberHuman”, which fails the existing scoring rule. The unchanged direct total includes one newly correct air answer and one newly incorrect rail answer. The exact-word completion is the first of these resident-cue forms to meet the eight-answer full-cache gate; it provides a baseline for a three-slot eviction comparison.
 
 Run `OMP_NUM_THREADS=4 python resident_cue.py --exact-words` in the prepared M3 directory. [Exact-word records](../cpu-engine/results/sydney-i4i-xlarge/m4-exact-cue.json) · [Paired paraphrase records](../cpu-engine/results/sydney-i4i-xlarge/m4-resident-cue.json)
+
+## Three-slot exact-word shipment recall
+
+On the eight saved exact-word completion prompts, all three arms retained the requested page and produced the correct first color word in 8/8 cases. The full-cache control reproduced the archived prompt IDs and generated IDs. At token 80 the semantic selector saw the first question cue and selected between pages 3 and 4. Reversing the queried shipment reversed its choice in all four matched pairs, across both fact orders and both color assignments. Its final resident pages matched the known-fact control case by case: page 0, the requested fact, and page 5. The three-slot arms used 13.5 MiB of KV payload against 27 MiB for full cache.
+
+Because the identifying question word exactly matched the evidence, a lexical selector could plausibly do as well. The next direct comparison is exact-word overlap on these same IDs. The current result covers this completion template and does not establish paraphrase recall. Two preliminary launches ended before producing complete three-arm data. We corrected a runner assertion to compare live integer page IDs before JSON serialization. Only the completed run contributes scores.
+
+Reproduce in the prepared M3 directory with `OMP_NUM_THREADS=4 python resident_cue.py --exact-three`. [Per-case prompts, eviction scores and generated outputs](../cpu-engine/results/sydney-i4i-xlarge/m4-exact-three.json)
