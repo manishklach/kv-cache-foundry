@@ -140,13 +140,7 @@ def shipment_cases(tok):
                            cue=cue, fact_page=page, target=colors[shipment], prompt_ids=prompt)
 
 
-@torch.inference_mode()
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--semantic", action="store_true")
-    parser.add_argument("--shipments", action="store_true", help="Test two competing shipment facts")
-    args = parser.parse_args()
-    semantic = args.semantic
+def load_fixture():
     torch.set_num_threads(4)
     with open("m3.gguf", "rb") as f:
         digest = hashlib.file_digest(f, "sha256").hexdigest()
@@ -158,6 +152,35 @@ def main():
                else torch.from_numpy(t.data.copy()) for t in reader.tensors}
     weights["lm_head.weight"] = weights["model.embed_tokens.weight"]
     linear = load_kernel("avx2.so")
+    return cfg, tok, weights, linear, digest
+
+
+def decode_case(cache, ids, weights, cfg, linear, tok, color):
+    for chunk in ids.split(16):
+        logits = forward(chunk, weights, cfg, cache, linear)
+    resident = sorted(cache.page_ids.tolist())
+    output = [int(logits.argmax())]
+    for _ in range(3):
+        logits = forward(torch.tensor(output[-1:]), weights, cfg, cache, linear)
+        output.append(int(logits.argmax()))
+    answer = tok.decode(output, skip_special_tokens=True)
+    words = re.findall("[a-z]+", answer.lower())
+    detail = dict(resident=resident, evictions=cache.events, ids=output,
+                  answer=answer, correct=bool(words and words[0] == color))
+    if isinstance(cache, QuestionCache):
+        assert cache.final["step"] == 80 and cache.final["query_ids"]
+        detail["last_decision"] = cache.final
+    return detail
+
+
+@torch.inference_mode()
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--semantic", action="store_true")
+    parser.add_argument("--shipments", action="store_true", help="Test two competing shipment facts")
+    args = parser.parse_args()
+    semantic = args.semantic
+    cfg, tok, weights, linear, digest = load_fixture()
     rows = []
     if args.shipments:
         cases = shipment_cases(tok)
@@ -180,20 +203,7 @@ def main():
             else:
                 cache = BudgetCache(cfg, 96, 6 if arm=="full" else 3,
                                     "full" if arm=="full" else "pinned_novelty", [])
-            for chunk in ids.split(16):
-                logits = forward(chunk, weights, cfg, cache, linear)
-            resident = sorted(cache.page_ids.tolist())
-            output = [int(logits.argmax())]
-            for _ in range(3):
-                logits = forward(torch.tensor(output[-1:]), weights, cfg, cache, linear)
-                output.append(int(logits.argmax()))
-            answer = tok.decode(output, skip_special_tokens=True)
-            words = re.findall("[a-z]+", answer.lower())
-            detail = dict(resident=resident, evictions=cache.events, ids=output,
-                          answer=answer, correct=bool(words and words[0] == color))
-            if arm in ("question", "semantic"):
-                assert cache.final["step"] == 80 and cache.final["query_ids"]
-                detail["last_decision"] = cache.final
+            detail = decode_case(cache, ids, weights, cfg, linear, tok, color)
             row["arms"][arm] = detail
         rows.append(row)
         print("Completed", len(rows), flush=True)
