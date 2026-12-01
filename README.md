@@ -2,7 +2,14 @@
 
 KV Cache Foundry studies how an inference engine spends time and memory during token generation. The CPU decoder follows Qwen from a reference logit check through incremental KV caching and a quantized C kernel. The GPU experiments cover live vLLM admission and eviction, decode-aware llama.cpp transfers, and C/CUDA benchmarks on NVIDIA and AMD hardware.
 
-The v0.4.0 release collects the CPU decoder milestones, GPU profiling work and replay baselines. [Release notes and reproduction links](docs/release-v0.4.0.md)
+**Latest release: v0.5.0.** Six middle-page prompts recovered every correct answer at half the full KV budget when the decoder kept the known fact. On two-shipment prompts, the decoder sometimes retained the requested fact and still gave the wrong color. [Detailed release notes and reproduction commands](docs/release-v0.5.0.md) | [Earlier CPU and GPU milestones](docs/release-v0.4.0.md)
+
+### Illustrated field notes
+
+| Read | What the experiment teaches |
+| --- | --- |
+| [The missing middle page](docs/blog/missing-middle-page.md) | Follow a fact through the budget sweep and see how a correct guess can hide a failed eviction decision. |
+| [Two shipments, one question, and an unexpected blue](docs/blog/two-shipments.md) | Follow the rail/air controls and see how two changed question tokens produced the first 8/8 shipment baseline. |
 
 ## CPU decoder on EC2
 
@@ -12,7 +19,11 @@ The v0.4.0 release collects the CPU decoder milestones, GPU profiling work and r
 | What does a KV cache save? | Keeping prior keys and values reduced median subsequent-token time from 184.4 to 85.3 ms. First-token time stayed near 141 ms. |
 | Which operation should be optimized first? | Packed Q4_0 matrix-vector products took 98.1% of a profiled Qwen3-4B decode step. An AVX2/FMA kernel increased median throughput from 0.89 to 4.27 tokens/s on the same quantized weights. |
 
-Both timing experiments used batch one and a five-token prompt. The 0.6B comparison timed seven subsequent tokens per trial and the 4B comparison timed three. Both used three warmed trials per implementation. The 4B decoder also passed seven contiguous-versus-paged logit comparisons through 33 tokens. At half the full page budget, a two-prompt color-recall pilot scored 2/2 for full cache, 0/2 for recency and 1/2 for past attention. A follow-up crossed the two colors and positions. Keeping the opening page plus recent pages scored 4/4 at the same half budget, versus 3/4 for past attention and 0/4 for plain recency. [Run the decoder](cpu-engine/README.md) · [Measurements](docs/EXPERIMENT.md) · [M4 experiment plan](docs/cpu-cache-pressure.md)
+Both timing experiments used batch one and a five-token prompt. The 0.6B comparison timed seven subsequent tokens per trial and the 4B comparison timed three. Both used three warmed trials per implementation. The 4B decoder also passed seven contiguous-versus-paged logit comparisons through 33 tokens. At half the full page budget, a two-prompt color-recall pilot scored 2/2 for full cache, 0/2 for recency and 1/2 for past attention. A follow-up crossed the two colors and positions. Keeping the opening page plus recent pages scored 4/4 at the same half budget, versus 3/4 for past attention and 0/4 for plain recency. [Run the decoder](cpu-engine/README.md) Â· [Measurements](docs/EXPERIMENT.md) Â· [M4 experiment plan](docs/cpu-cache-pressure.md)
+
+### Cache pressure and recall
+
+Each 16-token page costs 4.5 MiB of KV payload. Six slots hold a 92-token prompt in 27 MiB. At three slots, protecting the opening page and admitting the current page leaves one slot for middle context. Each run records which page survived and whether the first alphabetic word of the four generated tokens matched the requested color.
 
 In the post-release middle-page test, full cache answered 6/6. Both half-budget policies evicted the fact on every prompt. Protected past attention answered blue six times, scoring 2/6; protected recency scored 1/6. [Per-prompt answers and resident pages](docs/EXPERIMENT.md#middle-page-recall-after-v040)
 
@@ -25,6 +36,8 @@ Using the [observed question prefix](docs/EXPERIMENT.md#question-aware-eviction-
 On those same four paraphrase cases, [semantic scoring with frozen Qwen input embeddings](docs/EXPERIMENT.md#semantic-eviction-on-the-same-marked-question-prefix) retained the fact page and answered correctly in 4/4 at three slots. Exact-word matching reproduced 0/4.
 
 With [two plausible shipment facts](docs/EXPERIMENT.md#two-competing-shipments-at-three-slots), semantic eviction kept the requested page in 6/8 prompts and produced the correct first word in 2/8. Full cache answered 4/8. A [follow-up with the question cue repeated on the final page](docs/EXPERIMENT.md#shipment-recall-with-a-resident-question-cue) scored 4/8 with full cache under both wordings, below the threshold for testing eviction. [Matching the shipment words exactly](docs/EXPERIMENT.md#exact-shipment-words-with-full-cache) raised full-cache completion accuracy to 8/8. Direct questions remained at 4/8.
+
+**Next experiment.** Reuse the eight exact-word completion prompts at three slots. Compare semantic selection with deliberate retention of the requested page, checking both retention and answer accuracy against the 8/8 full-cache baseline.
 
 ## Unified cost model prototype
 
