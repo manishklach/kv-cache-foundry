@@ -24,7 +24,7 @@ Using the [observed question prefix](docs/EXPERIMENT.md#question-aware-eviction-
 
 On those same four paraphrase cases, [semantic scoring with frozen Qwen input embeddings](docs/EXPERIMENT.md#semantic-eviction-on-the-same-marked-question-prefix) retained the fact page and answered correctly in 4/4 at three slots. Exact-word matching reproduced 0/4.
 
-With [two plausible shipment facts](docs/EXPERIMENT.md#two-competing-shipments-at-three-slots), semantic eviction kept the requested page in 6/8 prompts and produced the correct first word in 2/8. Full cache answered 4/8.
+With [two plausible shipment facts](docs/EXPERIMENT.md#two-competing-shipments-at-three-slots), semantic eviction kept the requested page in 6/8 prompts and produced the correct first word in 2/8. Full cache answered 4/8. A [follow-up with the question cue repeated on the final page](docs/EXPERIMENT.md#shipment-recall-with-a-resident-question-cue) scored 4/8 with full cache under both wordings, below the threshold for testing eviction.
 
 ## Unified cost model prototype
 

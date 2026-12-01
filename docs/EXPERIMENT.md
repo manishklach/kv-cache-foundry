@@ -148,3 +148,18 @@ Both middle fact pages were eligible at token 80 in all eight prompts. One gave 
 Query reversal selected the other correct page in two of four matched pairs. Both were air-first passages. With rail first the scorer kept page 3 for both cues. No pair yielded both correct answers. Semantic eviction preserved the requested fact but missed the answer in 4/8 cases. Page 4 contained the query prefix as well as the second fact. All six times the semantic policy discarded page 4 its output began “The one word that”. This layout couples loss of a fact with loss of the question cue. The comparison cannot isolate which caused a generation error. Under the frozen four-token, first-word scoring rule the full control also missed all plane questions.
 
 Run `OMP_NUM_THREADS=4 python question.py --shipments` with the M3 fixture. The first setup was terminated after a local token-count check found the draft instruction exceeded the planned decode capacity. We shortened that instruction before evaluation; all reported prompts have 92 tokens. Verification checked both candidate pages, the observed prefix against input positions strictly before 80, absence of query text in candidate evidence, eviction ranking, decoded outputs and the single-token difference in each pair. [Protocol](cpu-cache-pressure.md#competing-shipment-facts) · [Raw results](../cpu-engine/results/sydney-i4i-xlarge/m4-shipments.json)
+
+## Shipment recall with a resident question cue
+
+We repeated the identifying word (train or plane) on the final page and moved the answer instruction to page 0. Before testing eviction, we required full cache to answer all eight prompts correctly under the existing first-word scoring rule. Each wording used the same eight combinations of shipment order, color assignment and queried shipment.
+
+| Full-cache wording | Train | Plane | Total |
+| --- | ---: | ---: | ---: |
+| Direct color question | 3/4 | 1/4 | 4/8 |
+| Completion beginning with “The color is” | 4/4 | 0/4 | 4/8 |
+
+The direct form produced “blue” for three plane questions, although the shipment colors were amber and violet. One train response began with the joined word “amberHuman”, which failed exact first-word scoring. With the completion form, all four plane responses began with “not directly”. Both facts and both mentions of the cue were available throughout generation. Neither wording passed the full-cache gate, so the semantic and known-fact arms were skipped. This run leaves the effect of keeping the cue at three slots unresolved.
+
+Run `OMP_NUM_THREADS=4 python resident_cue.py` in the prepared M3 directory. The raw report includes the prompt IDs, generated IDs and decoded text for all 16 full-cache runs. A follow-up can isolate the vocabulary change by replacing train/plane with rail/air in the questions while preserving page placement and scoring.
+
+[Raw results](../cpu-engine/results/sydney-i4i-xlarge/m4-resident-cue.json)
