@@ -163,3 +163,16 @@ The direct form produced “blue” for three plane questions, although the ship
 Run `OMP_NUM_THREADS=4 python resident_cue.py` in the prepared M3 directory. The raw report includes the prompt IDs, generated IDs and decoded text for all 16 full-cache runs. A follow-up can isolate the vocabulary change by replacing train/plane with rail/air in the questions while preserving page placement and scoring.
 
 [Raw results](../cpu-engine/results/sydney-i4i-xlarge/m4-resident-cue.json)
+
+## Exact shipment words with full cache
+
+Each of the 16 exact-word prompts differed from its recorded paraphrase counterpart at precisely two token positions, one on page 4 and one on page 5. Both changed the question cue from train to rail or plane to air. We verified the model digest, all 92 prompt positions, all six resident pages, zero evictions, and the original first-word scores from decoded outputs.
+
+| Wording | Train → rail | Plane → air | Overall |
+| --- | ---: | ---: | ---: |
+| Direct | 3/4 → 2/4 | 1/4 → 2/4 | 4/8 → 4/8 |
+| Completion (“The color is”) | 4/4 → 4/4 | 0/4 → 4/4 | 4/8 → 8/8 |
+
+Exact wording recovered every missed completion and preserved all four previously correct completions. For direct questions, every violet answer passed and every amber answer began with the joined word “amberHuman”, which fails the existing scoring rule. The unchanged direct total includes one newly correct air answer and one newly incorrect rail answer. The exact-word completion is the first of these resident-cue forms to meet the eight-answer full-cache gate; it provides a baseline for a three-slot eviction comparison.
+
+Run `OMP_NUM_THREADS=4 python resident_cue.py --exact-words` in the prepared M3 directory. [Exact-word records](../cpu-engine/results/sydney-i4i-xlarge/m4-exact-cue.json) · [Paired paraphrase records](../cpu-engine/results/sydney-i4i-xlarge/m4-resident-cue.json)

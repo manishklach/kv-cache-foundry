@@ -1,4 +1,5 @@
 """Shipment recall with the identifying cue repeated on the final resident page."""
+import argparse
 import json
 from pathlib import Path
 
@@ -7,7 +8,7 @@ import torch
 from question import BudgetCache, SemanticCache, decode_case, load_fixture
 
 
-def cases(tok, format_name):
+def cases(tok, format_name, exact_words=False):
     enc = lambda s: tok.encode(s, add_special_tokens=False)
     header = enc("<|im_start|>user\nAnswer with one color word.")
     filler = enc(" The notebook contains ordinary notes about a quiet afternoon.") * 16
@@ -19,6 +20,8 @@ def cases(tok, format_name):
             evidence += filler[:64-len(evidence)]
             evidence += enc(f" The {second} shipment label is {colors[second]}.")
             for shipment, cue in (("rail", "train"), ("air", "plane")):
+                if exact_words:
+                    cue = shipment
                 question = enc(f" Question: For the {cue} shipment,")
                 padding = 80-len(evidence)-len(question)
                 assert padding >= 0
@@ -37,11 +40,14 @@ def cases(tok, format_name):
 
 @torch.inference_mode()
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--exact-words", action="store_true", help="Run both full-cache wording controls with rail/air questions.")
+    exact_words = parser.parse_args().exact_words
     cfg, tok, weights, linear, digest = load_fixture()
     report = dict(gguf_sha256=digest, screens=[], cases=[])
-    path = Path("resident-cue.json")
+    path = Path("exact-cue.json" if exact_words else "resident-cue.json")
     for form in ("direct", "completion"):
-        rows = list(cases(tok, form))
+        rows = list(cases(tok, form, exact_words))
         for row in rows:
             cache = BudgetCache(cfg, 96, 6, "full", [])
             row["arms"]["full"] = decode_case(cache, torch.tensor(row["prompt_ids"]), weights,
@@ -50,7 +56,7 @@ def main():
         report["screens"].append(dict(form=form, correct=passed, cases=[
             {**row, "arms": dict(row["arms"])} for row in rows]))
         print("Full control", form, passed, flush=True)
-        if passed == 8:
+        if passed == 8 and not exact_words:
             report["selected_form"] = form
             report["cases"] = rows
             break
