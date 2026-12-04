@@ -184,3 +184,9 @@ On the eight saved exact-word completion prompts, all three arms retained the re
 Because the identifying question word exactly matched the evidence, a lexical selector could plausibly do as well. The next direct comparison is exact-word overlap on these same IDs. The current result covers this completion template and does not establish paraphrase recall. Two preliminary launches ended before producing complete three-arm data. We corrected a runner assertion to compare live integer page IDs before JSON serialization. Only the completed run contributes scores.
 
 Reproduce in the prepared M3 directory with `OMP_NUM_THREADS=4 python resident_cue.py --exact-three`. [Per-case prompts, eviction scores and generated outputs](../cpu-engine/results/sydney-i4i-xlarge/m4-exact-three.json)
+
+## Exact-word overlap on competing shipments
+
+The lexical selector retained the requested fact page and answered correctly on all eight archived exact-word completion prompts at three slots. At token 80, both eligible pages matched *shipment*. Only the requested page also matched *rail* or *air*, giving it two matching words against one. Reversing the question reversed the retained middle page in all four matched pairs.
+
+A fresh CPU decode reproduced every eviction and all four generated token IDs from the semantic run on each prompt. Both policies used the same 13.5 MiB KV payload. This comparison measures recall for exact-word questions; it does not measure selector runtime. Run `OMP_NUM_THREADS=4 python exact_overlap.py` from the prepared M3 directory with the repository's results directory in place. [Lexical outputs and matches](../cpu-engine/results/sydney-i4i-xlarge/m4-exact-overlap.json) · [Paired semantic records](../cpu-engine/results/sydney-i4i-xlarge/m4-exact-three.json)
